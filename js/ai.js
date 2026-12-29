@@ -99,13 +99,13 @@ function parseOcr(raw){
   return r; }
 A.parseOcr=parseOcr;
 
-const KIND_OPTS=[['medication','💊 藥袋／用藥'],['vaccine','💉 疫苗卡'],['receipt','🧾 收據'],['visit','🏥 就醫／回診單']];
+const KIND_OPTS=[['medication','藥袋／用藥'],['vaccine','疫苗卡'],['receipt','收據'],['visit','就醫／回診單']];
 function ocrSheet(){ const p=PC.pet(); if(!p) return PC.go('pets');
-  openSheet(`<div class="shead"><h2>📷 拍照辨識</h2><button class="x" data-close>✕</button></div>
+  openSheet(`<div class="shead"><h2>${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('camera','拍照辨識',20):'拍照辨識'}</h2><button class="x" data-close>✕</button></div>
    <div class="srcs">拍藥袋、疫苗卡、收據或回診單，自動幫你填表；儲存前都可以修改。辨識在手機上進行，照片不會上傳。</div>
-   <label class="big-btn teal" style="cursor:pointer">📷 <span>拍照<small>對準文字、光線充足效果最好</small></span><input type="file" id="ocrCam" accept="image/*" capture="environment" hidden></label>
-   <label class="big-btn orange" style="cursor:pointer">🖼️ <span>從相簿選<small>也可以選截圖</small></span><input type="file" id="ocrPick" accept="image/*" hidden></label>
-   <button class="btn ghost full" id="ocrManual">✍️ 不拍照，直接手動填</button>`, box=>{
+   <label class="big-btn teal" style="cursor:pointer">${(PC.UI&&PC.UI.ico)?PC.UI.ico('camera',22):''} <span>拍照<small>對準文字、光線充足效果最好</small></span><input type="file" id="ocrCam" accept="image/*" capture="environment" hidden></label>
+   <label class="big-btn orange" style="cursor:pointer">${(PC.UI&&PC.UI.ico)?PC.UI.ico('image',22):''} <span>從相簿選<small>也可以選截圖</small></span><input type="file" id="ocrPick" accept="image/*" hidden></label>
+   <button class="btn ghost full" id="ocrManual">${(PC.UI&&PC.UI.ico)?PC.UI.ico('pencil',18):''} 不拍照，直接手動填</button>`, box=>{
     const go=async e=>{ const f=e.target.files[0]; if(f) runOcr(f); };
     box.querySelector('#ocrCam').onchange=go; box.querySelector('#ocrPick').onchange=go;
     box.querySelector('#ocrManual').onclick=()=>ocrForm({kind:'medication'},null); }); }
@@ -127,7 +127,7 @@ function ocrForm(r,file,warn){ const p=PC.pet(); let kind=r.kind||'medication';
       return `<div class="f"><label>${label}</label><input name="${key}" type="${t==='date'?'date':'text'}" maxlength="120" value="${v}"${req?' required':''}></div>`; };
     const nd=r.nextDate;
     openSheet(`<div class="shead"><h2>確認內容</h2><button class="x" data-close>✕</button></div>
-     ${warn?`<div class="info">${esc(warn)}</div>`:'<div class="info">✨ 已自動填入，請核對後再儲存（辨識可能有錯字）。</div>'}
+     ${warn?`<div class="info">${esc(warn)}</div>`:'<div class="info">已自動填入，請核對後再儲存（辨識可能有錯字）。</div>'}
      <form id="of"><div class="f"><label>毛孩</label><select name="petId">${S.pets.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${sp(x).i} ${esc(x.name)}</option>`).join('')}</select></div>
      <div class="f"><label>這是什麼</label><div class="opt">${KIND_OPTS.map(([v,l])=>`<label><input type="radio" name="kind" value="${v}"${v===kind?' checked':''}><span>${l}</span></label>`).join('')}</div></div>
      ${K.fields.map(inp).join('')}
@@ -145,7 +145,7 @@ function ocrForm(r,file,warn){ const p=PC.pet(); let kind=r.kind||'medication';
         const rec=await save('records',{...data,kind:k,petId:fd.petId,attachments:att,source:'ocr'});
         let rem=null; const due=k==='vaccine'?rec.nextDate:k==='medication'?r.nextDate:rec.followUp;
         if(fd.mkrem&&due){ rem=await save('reminders',{petId:fd.petId,type:k==='vaccine'?'vaccine':'checkup',title:k==='vaccine'?rec.title:`回診${(rec.clinic||rec.prescribedBy)?'（'+(rec.clinic||rec.prescribedBy)+'）':''}`,date:due,every:'',unit:'month',sourceRecordId:rec.id}); PC.syncNotifs(); }
-        closeSheet(); PC.rerender(); toast(`✅ 已存到「${PC.KINDS[k].n}」${rem?'・已建立提醒':''}`); }; }); };
+        closeSheet(); PC.rerender(); toast(`已存到「${PC.KINDS[k].n}」${rem?'・已建立提醒':''}`); }; }); };
   draw(); }
 
 /* ======================= 2) 語音快速記錄 ======================= */
@@ -158,8 +158,8 @@ function parseVoice(raw){
     if(w){ out.push({type:'weight',value:+w[1],unit:/公克|克|^g$/i.test(w[2]||'')?'g':(w[2]?'kg':''),text:seg}); continue; }
     for(const p of pets){ const its=PC.careItems(p); let it=its.find(x=>bare(x.name)&&seg.includes(bare(x.name)));
       if(!it&&/遛狗|遛/.test(seg)) it=its.find(x=>/散步/.test(x.name));
-      if(!it&&EAT.test(seg)) it=its.find(x=>/餵食/.test(x.name))||{id:'v-eat',name:'🍚 吃飯'};
-      if(!it&&DRINK.test(seg)) it=its.find(x=>/換水|喝水/.test(x.name))||{id:'v-drink',name:'💧 喝水'};
+      if(!it&&EAT.test(seg)) it=its.find(x=>/餵食/.test(x.name))||{id:'v-eat',name:'吃飯'};
+      if(!it&&DRINK.test(seg)) it=its.find(x=>/換水|喝水/.test(x.name))||{id:'v-drink',name:'喝水'};
       if(it){ const note=seg===bare(it.name)?'':seg; const ex=out.find(o=>o.type==='care'&&o.itemName===it.name&&o.text===seg);
         if(!ex) out.push({type:'care',itemId:it.id,itemName:it.name,note,text:seg}); }
       else if(!out.find(o=>o.type==='note'&&o.text===seg)) out.push({type:'note',text:seg}); } }
@@ -167,9 +167,9 @@ function parseVoice(raw){
 A.parseVoice=parseVoice;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function voiceSheet(prefill){ if(!PC.pet()) return PC.go('pets');
-  openSheet(`<div class="shead"><h2>🎙️ 說一句記錄</h2><button class="x" data-close>✕</button></div>
+  openSheet(`<div class="shead"><h2>${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('mic','說一句記錄',20):'說一句記錄'}</h2><button class="x" data-close>✕</button></div>
    <div class="srcs">例如：「波比今天吃了半碗、散步30分鐘、體重3.2公斤、刷牙」。會先給你看結果，確認後才儲存。</div>
-   ${SR?'<button class="mic" id="micBtn">🎙️<small>按一下開始說</small></button>':'<div class="info">這個瀏覽器不支援語音辨識，可以直接打字，或用鍵盤上的🎤麥克風輸入。</div>'}
+   ${SR?'<button class="mic" id="micBtn">'+((PC.UI&&PC.UI.ico)?PC.UI.ico('mic',28):'')+'<small>按一下開始說</small></button>':'<div class="info">這個瀏覽器不支援語音辨識，可以直接打字，或用鍵盤上的麥克風輸入。</div>'}
    <div class="f"><label>內容</label><textarea id="vTxt" rows="3" maxlength="300" placeholder="波比今天吃了半碗、散步30分鐘、刷牙">${esc(prefill||'')}</textarea></div>
    <button class="btn full" id="vGo">看看會記錄什麼</button><div id="vPrev"></div>`, box=>{
     const ta=box.querySelector('#vTxt'), mic=box.querySelector('#micBtn');
@@ -183,24 +183,29 @@ function voiceSheet(prefill){ if(!PC.pet()) return PC.go('pets');
       if(!res.items.length){ pv.innerHTML='<div class="meta" style="margin-top:10px">沒有找到可以記錄的項目。試試「刷牙」「散步30分鐘」「體重3.2公斤」。</div>'; return; }
       const names=res.pets.map(p=>esc(p.name)).join('、');
       const wu=p=>{ const m=sp(p).checkin.find(m=>m.k==='weight'); return m?m.unit:null; };
-      pv.innerHTML=`<div class="sec">將記錄給：${names}</div><div class="card">${res.items.map((it,i)=>`<label class="check"><input type="checkbox" data-i="${i}"${it.type==='note'?'':' checked'}><span>${it.type==='weight'?`⚖️ 體重 ${it.value} ${it.unit||wu(res.pets[0])||''}`:it.type==='care'?`✅ ${esc(it.itemName)}${it.note?`<div class="sub">備註：${esc(it.note)}</div>`:''}`:`📝 備註<div class="sub">${esc(it.text)}</div>`}</span></label>`).join('')}</div>
+      pv.innerHTML=`<div class="sec">將記錄給：${names}</div><div class="card">${res.items.map((it,i)=>`<label class="check"><input type="checkbox" data-i="${i}"${it.type==='note'?'':' checked'}><span>${it.type==='weight'?`體重 ${it.value} ${it.unit||wu(res.pets[0])||''}`:it.type==='care'?`${esc(it.itemName)}${it.note?`<div class="sub">備註：${esc(it.note)}</div>`:''}`:`備註<div class="sub">${esc(it.text)}</div>`}</span></label>`).join('')}</div>
        <button class="btn full" id="vSave">✓ 確認記錄</button>`;
       pv.querySelector('#vSave').onclick=async()=>{ const pick=[...pv.querySelectorAll('[data-i]')].filter(x=>x.checked).map(x=>res.items[+x.dataset.i]); let n=0;
         for(const p of res.pets) for(const it of pick){
           if(it.type==='weight'){ const u=wu(p); if(!u) continue; let v=it.value; if(it.unit==='kg'&&u==='g') v=Math.round(v*1000); if(it.unit==='g'&&u==='kg') v=Math.round(v)/1000; await save('checkins',{petId:p.id,at:new Date().toISOString(),metrics:{weight:v},note:'',source:'voice'}); n++; }
           else if(it.type==='care'){ const its=PC.careItems(p); const own=its.find(x=>bare(x.name)===bare(it.itemName))||{id:it.itemId,name:it.itemName}; await PC.careCheckIn([p],own,it.note); n++; }
-          else { await save('carelogs',{petId:p.id,itemId:'v-note',name:'📝 備註',at:new Date().toISOString(),note:it.text}); n++; } }
-        closeSheet(); PC.rerender(); toast(`✅ 已記錄 ${n} 筆`); }; };
+          else { await save('carelogs',{petId:p.id,itemId:'v-note',name:'備註',at:new Date().toISOString(),note:it.text}); n++; } }
+        closeSheet(); PC.rerender(); toast(`已記錄 ${n} 筆`); }; };
     box.querySelector('#vGo').onclick=preview; if(prefill) preview(); }); }
 
 /* ======================= 3) 看診前整理 ======================= */
 function summaryText(p){ const d=PC.summaryData(p); const L=[`【${p.name} 看診前整理】`,`期間：${fmtD(dstr(d.since))} – ${fmtD(today())}`,''];
+  const brief=PC.AIPrev&&PC.AIPrev.briefForExport&&PC.AIPrev.briefForExport();
+  if(brief&&brief.result){ if(PC.AISafety) L.push(PC.AISafety.DISCLAIMER,''); L.push('■ AI 重點整理（飼主自行記錄後由 AI 協助整理）');
+    (brief.result.keyChanges||[]).forEach(x=>L.push('・'+x));
+    if(brief.result.questionsForVet&&brief.result.questionsForVet.length){ L.push('建議詢問獸醫：'); brief.result.questionsForVet.forEach((q,i)=>L.push((i+1)+'. '+q)); }
+    L.push(''); }
   d.sec.forEach(s=>{ L.push('■ '+s.t); (s.kv||[]).forEach(([k,v])=>L.push(`${k}：${v}`)); (s.lines||[]).forEach(l=>L.push('・'+l)); L.push(''); });
   L.push('以上為飼主自行記錄的資料，僅供獸醫參考，不是診斷。'); return L.join('\n'); }
 A.summaryText=summaryText;
 function vetSheet(){ const p=PC.pet(); if(!p) return PC.go('pets');
-  openSheet(`<div class="shead"><h2>🩺 看診前整理</h2><button class="x" data-close>✕</button></div>
-   <div class="row no-print"><button class="btn sm" id="vsShare">📤 分享</button><button class="btn sm ghost" id="vsPrint">🖨️ 列印</button><button class="btn sm ghost" id="vsPdf">📄 PDF</button></div>
+  openSheet(`<div class="shead"><h2>${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('stethoscope','看診前整理',20):'看診前整理'}</h2><button class="x" data-close>✕</button></div>
+   <div class="row no-print"><button class="btn sm" id="vsShare">${(PC.UI&&PC.UI.ico)?PC.UI.ico('share',16):''} 分享</button><button class="btn sm ghost" id="vsPrint">${(PC.UI&&PC.UI.ico)?PC.UI.ico('printer',16):''} 列印</button><button class="btn sm ghost" id="vsPdf">PDF</button></div>
    <div id="vsBody" class="print-area"><h2 class="print-only">${esc(p.name)} 看診前整理</h2></div>`, box=>{
     PC.renderVetMode(p,box.querySelector('#vsBody')); const b=box.querySelector('#vsBody');
     b.insertAdjacentHTML('afterbegin',`<h2 class="print-only">${esc(p.name)} 看診前整理（${fmtD(dstr(PC.daysAgo(90)))} – ${fmtD(today())}）</h2>`);
@@ -239,10 +244,10 @@ function parseSchedule(raw,base){
 A.parseSchedule=parseSchedule;
 function schedSheet(prefill){ if(!PC.pet()) return PC.go('pets');
   const U={day:'天',week:'週',month:'個月',year:'年'};
-  openSheet(`<div class="shead"><h2>⏰ 一句話排提醒</h2><button class="x" data-close>✕</button></div>
+  openSheet(`<div class="shead"><h2>${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('clock','一句話排提醒',20):'一句話排提醒'}</h2><button class="x" data-close>✕</button></div>
    <div class="srcs">例如：「每3個月驅蟲」「下週三回診」「每年打疫苗」「10/30 剪指甲」，可以一次打好幾句。頻率請依獸醫建議。</div>
    <div class="f"><textarea id="sTxt" rows="3" maxlength="300" placeholder="每3個月驅蟲，下週三回診">${esc(prefill||'')}</textarea></div>
-   ${SR?'<button class="btn sm ghost" id="sMic">🎙️ 用說的</button> ':''}<button class="btn" id="sGo">排排看</button><div id="sPrev"></div>`, box=>{
+   ${SR?'<button class="btn sm ghost" id="sMic">'+((PC.UI&&PC.UI.ico)?PC.UI.ico('mic',16):'')+' 用說的</button> ':''}<button class="btn" id="sGo">排排看</button><div id="sPrev"></div>`, box=>{
     const ta=box.querySelector('#sTxt'), pv=box.querySelector('#sPrev');
     const sm=box.querySelector('#sMic'); if(sm) sm.onclick=()=>{ const r=new SR(); r.lang='zh-TW'; r.onresult=e=>{ ta.value=(ta.value?ta.value+'，':'')+e.results[0][0].transcript; preview(); }; r.start(); };
     const preview=()=>{ const L=parseSchedule(ta.value);
@@ -254,16 +259,19 @@ function schedSheet(prefill){ if(!PC.pet()) return PC.go('pets');
       pv.querySelector('#sSave').onclick=async()=>{ let n=0; for(const c of pv.querySelectorAll('[data-i]')){ if(!c.querySelector('.on').checked) continue; const r=L[+c.dataset.i];
           const da=c.querySelector('.da').value; if(!da) continue; const ev=c.querySelector('.ev').value;
           await save('reminders',{petId:r.petId,type:r.type,title:c.querySelector('.ti').value.trim(),date:da,every:ev?String(Math.max(1,parseInt(ev))):'',unit:c.querySelector('.un').value,lastNotified:null,source:'text'}); n++; }
-        PC.syncNotifs(); closeSheet(); PC.rerender(); toast(`⏰ 已建立 ${n} 個提醒`); }; };
+        PC.syncNotifs(); closeSheet(); PC.rerender(); toast(`已建立 ${n} 個提醒`); }; };
     box.querySelector('#sGo').onclick=preview; if(prefill) preview(); }); }
 
 /* ---------- shared toast + home entry ---------- */
 let tT; function toast(h){ let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); } t.innerHTML=h; t.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('on'),4000); }
-A.toolsHtml=()=>`<div class="sec">✨ 小幫手</div><div class="tools">
-  <button data-tool="ocr"><i>📷</i>拍照辨識<small>藥袋・疫苗卡・收據</small></button>
-  <button data-tool="voice"><i>🎙️</i>說一句記錄<small>吃飯・散步・體重</small></button>
-  <button data-tool="vet"><i>🩺</i>看診前整理<small>近 3 個月一頁看完</small></button>
-  <button data-tool="sched"><i>⏰</i>一句話排提醒<small>每3個月驅蟲…</small></button></div>`;
-A.bind=root=>root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({ocr:ocrSheet,voice:()=>voiceSheet(),vet:vetSheet,sched:()=>schedSheet()})[b.dataset.tool]());
+A.toolsHtml=()=>{ const ic=(n)=> (PC.UI&&PC.UI.ico)?PC.UI.ico(n,22):'';
+  return `<div class="sec">小幫手</div><div class="tools">
+  <button data-tool="checkup"><i>${ic('compass')}</i>AI 預防健檢<small>趨勢關注・本月建議</small></button>
+  <button data-tool="vision"><i>${ic('camera')}</i>AI 拍照紀錄<small>飼料標示・便便型態</small></button>
+  <button data-tool="ocr"><i>${ic('scan')}</i>拍照辨識<small>藥袋・疫苗卡・收據</small></button>
+  <button data-tool="voice"><i>${ic('mic')}</i>說一句記錄<small>吃飯・散步・體重</small></button>
+  <button data-tool="vet"><i>${ic('stethoscope')}</i>看診前整理<small>近 3 個月一頁看完</small></button>
+  <button data-tool="sched"><i>${ic('clock')}</i>一句話排提醒<small>每3個月驅蟲…</small></button></div>`; };
+A.bind=root=>root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({ocr:ocrSheet,voice:()=>voiceSheet(),vet:vetSheet,sched:()=>schedSheet(),checkup:()=>PC.AIPrev&&PC.AIPrev.openCheckup(),vision:()=>PC.AIPrev&&PC.AIPrev.openVision()})[b.dataset.tool]());
 Object.assign(A,{ocrSheet,ocrForm,voiceSheet,vetSheet,schedSheet,runOcr});
 })();

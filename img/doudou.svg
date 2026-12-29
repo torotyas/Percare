@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" role="img" aria-label="範例豆豆插圖">
+  <rect width="80" height="100" fill="#d8cbb3"/>
+  <ellipse cx="40" cy="104" rx="34" ry="24" fill="#e8d4b0"/>
+  <circle cx="15" cy="54" r="13.5" fill="#efe0c0"/>
+  <circle cx="65" cy="54" r="13.5" fill="#efe0c0"/>
+  <circle cx="40" cy="50" r="22" fill="#f6e6c8"/>
+  <circle cx="40" cy="26" r="10" fill="#f3e0bc"/>
+  <circle cx="31" cy="25" r="7" fill="#efe0c0"/>
+  <circle cx="49" cy="25" r="7" fill="#efe0c0"/>
+  <ellipse cx="40" cy="61" rx="12" ry="9" fill="#faf0dc"/>
+  <ellipse cx="32" cy="50" rx="3.1" ry="3.6" fill="#2a2418"/>
+  <ellipse cx="48" cy="50" rx="3.1" ry="3.6" fill="#2a2418"/>
+  <circle cx="33.1" cy="48.8" r="1" fill="#fff"/>
+  <circle cx="49.1" cy="48.8" r="1" fill="#fff"/>
+  <ellipse cx="40" cy="60" rx="3.3" ry="2.5" fill="#3a2a22"/>
+  <path d="M34 66 Q40 71 46 66" fill="none" stroke="#3a2a22" stroke-width="1.15" stroke-linecap="round"/>
+</svg>

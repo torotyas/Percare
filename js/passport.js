@@ -30,8 +30,8 @@ const bytes=s=>new TextEncoder().encode(s).length;
 function makeQR(text){ const q=qrcode(0,'M'); q.addData(text,'Byte'); q.make(); return q; }
 function drawQR(canvas,q,px){ const n=q.getModuleCount(), quiet=4, size=(n+quiet*2)*px; canvas.width=canvas.height=size; const x=canvas.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,size,size); x.fillStyle='#000';
   for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) x.fillRect((c+quiet)*px,(r+quiet)*px,px,px); }
-function sizeWarn(b,n){ if(b>400) return `<div class="note-neutral" style="background:#ffe3e3;color:#a61e1e">⚠️ 內容太長（${b} 位元組，QR ${n}×${n} 格），小吊牌很可能掃不到。請減少勾選項目或縮短文字。</div>`;
-  if(b>200) return `<div class="note-neutral" style="background:#fff3bf;color:#7a5600">⚠️ 內容偏長（${b} 位元組，QR ${n}×${n} 格）。建議精簡，或把吊牌印大一點並實際用手機測試能否掃描。</div>`;
+function sizeWarn(b,n){ if(b>400) return `<div class="note-neutral" style="background:#ffe3e3;color:#a61e1e">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('alert','內容太長',16):''}（${b} 位元組，QR ${n}×${n} 格），小吊牌很可能掃不到。請減少勾選項目或縮短文字。</div>`;
+  if(b>200) return `<div class="note-neutral" style="background:#fff3bf;color:#7a5600">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('alert','內容偏長',16):''}（${b} 位元組，QR ${n}×${n} 格）。建議精簡，或把吊牌印大一點並實際用手機測試能否掃描。</div>`;
   return `<div class="srcs">QR 內容 ${b} 位元組（${n}×${n} 格）。印出後請先用手機相機實測。</div>`; }
 const FONT='"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
 function tagCanvas(p){ const q=makeQR(qrText(p)), W=720, H=900, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
@@ -45,22 +45,22 @@ const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
 let mode='public';
 function render(){
   const v=$('v-passport'), p=PC.pet(); if(PC.passportMode){ mode=PC.passportMode; PC.passportMode=null; }
-  v.innerHTML=hdr('🪪','寵物護照','項圈 QR・就醫摘要')+petBar()+'<div class="pad" id="pp"></div>'; bindPetBar(v,render);
-  if(!p){ $('pp').innerHTML=empty('🪪','先建立毛孩檔案，才能製作護照與項圈 QR。','<br><button class="btn" id="toP">前往建立</button>'); $('toP').onclick=()=>{PC.go('pets');PC.petForm();}; return; }
-  const seg=`<div class="seg" style="margin-bottom:12px">${[['public','🏷️ 走失模式（公開）'],['vet','🩺 就醫模式']].map(([k,l])=>`<button data-m="${k}" class="${mode===k?'on':''}" style="flex:1">${l}</button>`).join('')}</div>`;
-  $('pp').innerHTML=`<div class="card"><div class="pet">${ava(p,64)}<div><div class="nm">${esc(p.name)}</div><div class="meta">${sp(p).i} ${esc([sp(p).n,p.breed,PC.age(p.birthday)].filter(Boolean).join('・'))}</div></div></div></div>${seg}<div id="pm"></div>`;
+  v.innerHTML=hdr('','寵物護照','項圈 QR・就醫摘要')+petBar()+'<div class="pad" id="pp"></div>'; bindPetBar(v,render);
+  if(!p){ $('pp').innerHTML=empty((PC.UI&&PC.UI.ico)?PC.UI.ico('id',48):'','先建立毛孩檔案，才能製作護照與項圈 QR。','<br><button class="btn" id="toP">前往建立</button>'); $('toP').onclick=()=>{PC.go('pets');PC.petForm();}; return; }
+  const seg=`<div class="seg" style="margin-bottom:12px">${[['public','走失模式（公開）','tag'],['vet','就醫模式','stethoscope']].map(([k,l,ic])=>`<button data-m="${k}" class="${mode===k?'on':''}" style="flex:1">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel(ic,l,15):l}</button>`).join('')}</div>`;
+  $('pp').innerHTML=`<div class="card"><div class="pet">${ava(p,64)}<div><div class="nm">${esc(p.name)}</div><div class="meta">${esc([sp(p).n,p.breed,PC.age(p.birthday)].filter(Boolean).join('・'))}</div></div></div></div>${seg}<div id="pm"></div>`;
   v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; render(); });
   mode==='public'?renderPublic(p):PC.renderVetMode(p,$('pm'));
 }
 function renderPublic(p){
   const c=pp(p), text=qrText(p), q=makeQR(text), n=q.getModuleCount(), b=bytes(text);
-  $('pm').innerHTML=`<div class="info">🔒 項圈上的 QR 任何人都掃得到，只放你勾選的資訊。<b>完整病史預設不會放進去。</b>電話公開前請想清楚。</div>
+  $('pm').innerHTML=`<div class="info">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('lock','項圈上的 QR 任何人都掃得到，只放你勾選的資訊。',16):'項圈上的 QR 任何人都掃得到，只放你勾選的資訊。'} <b>完整病史預設不會放進去。</b>電話公開前請想清楚。</div>
   <div class="card"><h3 style="font-size:15px;margin-bottom:4px">要公開的資訊</h3>
    ${FIELDS.map(([k,l,,sub])=>`<label class="check"><input type="checkbox" data-fk="${k}"${c.fields[k]?' checked':''}><span>${esc(l)}${sub?`<div class="sub">${esc(sub)}</div>`:''}</span></label>`).join('')}
    <div class="f2" style="margin-top:8px"><div class="f"><label>主人電話</label><input id="ppPhone" type="tel" maxlength="20" value="${esc(c.phone)}" placeholder="09xx-xxx-xxx"></div><div class="f"><label>主人稱呼</label><input id="ppOwner" maxlength="12" value="${esc(c.ownerName)}" placeholder="例如：Kai"></div></div>
    <div class="f"><label>走失訊息</label><input id="ppMsg" maxlength="40" value="${esc(c.msg)}"></div></div>
   <div class="card qrbox"><canvas id="qrc"></canvas>${sizeWarn(b,n)}<div class="qrtext">${esc(text)}</div>
-   <div class="row" style="justify-content:center"><button class="btn" id="dlTag">⬇️ 下載吊牌圖</button><button class="btn ghost" id="shTag">📤 分享</button><button class="btn ghost" id="poster">🆘 協尋海報</button></div>
+   <div class="row" style="justify-content:center"><button class="btn" id="dlTag">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('download','下載吊牌圖',16):'下載吊牌圖'}</button><button class="btn ghost" id="shTag">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('share','分享',16):'分享'}</button><button class="btn ghost" id="poster">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('megaphone','協尋海報',16):'協尋海報'}</button></div>
    <div class="srcs">這一版 QR 是純文字（不需安裝 app、不需網路）。印出後無法遠端修改或撤回；更改電話請重新列印。之後的版本會改成可隨時修改、撤回的短網址。</div></div>`;
   drawQR($('qrc'),q,Math.max(3,Math.floor(300/(n+8))));
   const upd=async()=>{ const nc=pp(p); $('pm').querySelectorAll('[data-fk]').forEach(i=>nc.fields[i.dataset.fk]=i.checked); nc.phone=$('ppPhone').value.trim(); nc.ownerName=$('ppOwner').value.trim(); nc.msg=$('ppMsg').value.trim();
@@ -72,14 +72,14 @@ function renderPublic(p){
 }
 /* lost-pet poster (reused from pet-friendly-app, minor feature) */
 function posterSheet(p){ const c=pp(p); const L=p.lostDraft||{};
-  openSheet(`<div class="shead"><h2>🆘 協尋海報</h2><button class="x" data-close>✕</button></div>
+  openSheet(`<div class="shead"><h2>${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('megaphone','協尋海報',20):'協尋海報'}</h2><button class="x" data-close>✕</button></div>
   <form id="lf"><div class="f"><label>外觀特徵</label><textarea name="features" rows="2" maxlength="120">${esc(L.features!=null?L.features:[p.breed,p.notes].filter(Boolean).join('，'))}</textarea></div>
   <div class="f"><label>最後出現地點 *</label><input name="place" maxlength="60" value="${esc(L.place)}"></div>
   <div class="f"><label>最後出現時間 *</label><input name="time" type="datetime-local" value="${esc(L.time)}"></div>
   <div class="f"><label>聯絡電話 *</label><input name="phone" type="tel" maxlength="20" value="${esc(L.phone||c.phone)}"></div></form>
   <canvas id="poster" width="1080" height="1440" style="width:100%;border-radius:12px;background:#fff"></canvas>
-  <div class="row"><button class="btn" id="pdl">⬇️ 下載</button><button class="btn green" id="psh">📤 分享</button></div>
-  <div class="info" style="margin-top:10px">💡 也請通報附近動物醫院、里長、動物保護單位，並到社群協尋社團張貼。共享的協尋看板需要後端，會在之後版本提供。</div>`, box=>{
+  <div class="row"><button class="btn" id="pdl">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('download','下載',16):'下載'}</button><button class="btn green" id="psh">${(PC.UI&&PC.UI.icolabel)?PC.UI.icolabel('share','分享',16):'分享'}</button></div>
+  <div class="info" style="margin-top:10px">也請通報附近動物醫院、里長、動物保護單位，並到社群協尋社團張貼。共享的協尋看板需要後端，會在之後版本提供。</div>`, box=>{
     const f=box.querySelector('#lf'), cv=box.querySelector('#poster');
     const draw=async()=>{ const d=Object.fromEntries(new FormData(f)); p.lostDraft=d; const x=cv.getContext('2d'), W=1080, H=1440;
       x.fillStyle='#fffaf5'; x.fillRect(0,0,W,H); x.fillStyle='#e5484d'; x.fillRect(0,0,W,210); x.fillStyle='#fff'; x.textAlign='center'; x.font=`900 112px ${FONT}`; x.fillText('協 尋 毛 孩',W/2,140); x.font=`500 34px ${FONT}`; x.fillText('LOST PET・請幫忙留意',W/2,190);

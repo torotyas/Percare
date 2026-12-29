@@ -15,9 +15,20 @@
 })();
 (async function(){
 const PC=window.PC;
-document.getElementById('tabs').onclick=e=>{ const b=e.target.closest('[data-t]'); if(b) PC.go(b.dataset.t); };
+document.getElementById('tabs').onclick=e=>{
+  const fab=e.target.closest('#tabVision, .tab-fab');
+  if(fab){ if(PC.AIPrev&&PC.AIPrev.openVision) PC.AIPrev.openVision(); return; }
+  const b=e.target.closest('[data-t]'); if(b) PC.go(b.dataset.t);
+};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-go-sos]');
+  if(!s) return;
+  e.preventDefault();
+  if(PC.Premium&&PC.Premium.shouldHoldSos(s)) return;
+  PC.go('sos');
+});
 document.getElementById('sheet').onclick=e=>{ if(e.target.id==='sheet'||e.target.closest('[data-close]')) PC.closeSheet(); };
-try{ await PC.DB.open(); await PC.load(); }catch(e){ document.body.innerHTML='<div class="empty"><div class="big">⚠️</div>無法開啟本機資料庫（IndexedDB）。<br>請確認不是無痕模式，或換一個瀏覽器。</div>'; return; }
+try{ await PC.DB.open(); await PC.load(); }catch(e){ document.body.innerHTML='<div class="empty"><div class="big">!</div>無法開啟本機資料庫（IndexedDB）。<br>請確認不是無痕模式，或換一個瀏覽器。</div>'; return; }
 const start=(location.hash||'#home').slice(1);
 PC.go(['home','pets','track','care','passport','sos'].includes(start)?start:'home');
 PC.checkDue(); setInterval(PC.checkDue,60000);
@@ -25,4 +36,5 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ PC.chec
 PC.syncNotifs();
 if('serviceWorker' in navigator && !window.Platform.isNative() && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 window.__app=PC; PC.ready=true;
+if(PC.Intro&&PC.Intro.maybeStart) PC.Intro.maybeStart();
 })();

@@ -24,10 +24,21 @@ async function remove(store,id){ await DB.softDelete(store,id); S[store]=S[store
 async function photoUrl(fid){ if(!fid) return ''; if(S.urls[fid]) return S.urls[fid]; const f=await DB.getFile(fid); if(!f) return ''; return S.urls[fid]=URL.createObjectURL(f.blob); }
 const pet=id=>S.pets.find(p=>p.id===(id||S.cur));
 async function setCur(id){ S.cur=id; await DB.setMeta('currentPet',id); }
-function ava(p,size){ const u=p&&p.photoFileId&&S.urls[p.photoFileId]; return `<div class="ava"${size?` style="width:${size}px;height:${size}px;flex-basis:${size}px"`:''}>${u?`<img src="${u}" alt="">`:sp(p).i}</div>`; }
+function ava(p,size){ const u=p&&p.photoFileId&&S.urls[p.photoFileId]; let inner=''; if(u) inner=`<img src="${u}" alt="">`; else if(p&&p.isDemo) inner='<img src="img/doudou.webp" alt="範例插圖" onerror="this.onerror=null;this.src=\'img/doudou.svg\'">'; else if(p&&(p.species==='dog'||/貴賓|Poodle|poodle/i.test(p.breed||''))&&PC.UI&&PC.UI.poodlePortrait) inner=PC.UI.poodlePortrait(); else inner=(PC.UI&&PC.UI.ico)?PC.UI.ico('paw', size?Math.max(16,Math.round(size*0.45)):28):''; return `<div class="ava${(u||(p&&p.isDemo))?' has-photo':''}"${size?` style="width:${size}px;height:${size}px;flex-basis:${size}px"`:''}>${inner}</div>`; }
 function petBar(onPick){ if(S.pets.length<2) return ''; return `<div class="petbar">${S.pets.map(p=>`<button class="petchip${p.id===S.cur?' on':''}" data-pick="${p.id}">${ava(p)}${esc(p.name)}</button>`).join('')}</div>`; }
 function bindPetBar(root,rerender){ root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{ await setCur(b.dataset.pick); rerender(); }); }
-function hdr(icon,title,sub,right='',back=''){ return `<div class="hdr"><div class="top">${back?`<button class="back" data-back>‹</button>`:`<div class="logo">${icon}</div>`}<div style="min-width:0"><h1>${esc(title)}</h1>${sub?`<div class="hi">${esc(sub)}</div>`:''}</div>${right?`<div class="act">${right}</div>`:''}</div></div>`; }
+function hdr(icon,title,sub,right='',back=''){
+  const seal=(PC.UI&&PC.UI.seal)?PC.UI.seal(44):((PC.UI&&PC.UI.ico)?PC.UI.ico('paw',20):icon);
+  return `<div class="hdr pass-hdr"><div class="ph-row">
+    ${back?`<button class="back" data-back aria-label="返回">‹</button>`:`<div class="ph-seal">${seal}</div>`}
+    <div class="ph-titles">
+      <h1>${esc(title)}</h1>
+      ${sub?`<div class="hi">${esc(sub)}</div>`:''}
+    </div>
+    ${right?`<div class="act">${right}</div>`:''}
+    ${(PC.UI&&PC.UI.sosStamp)?PC.UI.sosStamp():''}
+  </div></div>`;
+}
 function empty(big,text,btn){ return `<div class="empty"><div class="big">${big}</div>${text}${btn||''}</div>`; }
 
 /* resize an image File to a JPEG Blob (reused from pet-friendly-app, now returns Blob for IndexedDB) */

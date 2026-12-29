@@ -1,0 +1,7 @@
+.vercel
+.env
+.env.*
+*.pem
+*.p8
+keystore.properties
+node_modules/

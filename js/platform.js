@@ -36,7 +36,7 @@
         if(reminders.length){ const perm = await ln.checkPermissions(); if(perm.display==='prompt' || perm.display==='prompt-with-rationale') await ln.requestPermissions(); }
         const pend = await ln.getPending(); if(pend.notifications.length) await ln.cancel({notifications: pend.notifications.map(n=>({id:n.id}))});
         const now = Date.now();
-        const list = reminders.filter(r=>fireAt(r).getTime()>now).map(r=>({id:hashId(r.id+r.date), title:'🐾 照護提醒', body:label(r), schedule:{at:fireAt(r), allowWhileIdle:true}, smallIcon:'ic_stat_paw'}));
+        const list = reminders.filter(r=>fireAt(r).getTime()>now).map(r=>({id:hashId(r.id+r.date), title:'照護提醒', body:label(r), schedule:{at:fireAt(r), allowWhileIdle:true}, smallIcon:'ic_stat_paw'}));
         if(list.length) await ln.schedule({notifications:list});
       }catch(e){ console.warn('native schedule failed', e); }
     },

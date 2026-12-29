@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#8fd3c7">
+<meta name="theme-color" content="#161d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,6 +15,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-passport.css">
+  <link rel="stylesheet" href="css/theme-premium.css">
 </head>
 <body>
 <section class="view" id="v-home"></section>
@@ -23,13 +25,15 @@
 <section class="view" id="v-care"></section>
 <section class="view" id="v-passport"></section>
 <section class="view" id="v-sos"></section>
-<nav class="tabs" id="tabs">
-  <button data-t="home" class="on"><i>🏠</i>首頁</button>
-  <button data-t="pets"><i>🐾</i>毛孩</button>
-  <button data-t="track"><i>📈</i>紀錄</button>
-  <button data-t="care"><i>⏰</i>提醒</button>
-  <button data-t="passport"><i>🪪</i>護照</button>
-  <button data-t="sos" class="sos-tab"><i>🚑</i>緊急</button>
+<nav class="tabs tabs-c" id="tabs">
+  <button type="button" data-t="home" class="on"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></i>首頁</button>
+  <button type="button" data-t="track"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></i>紀錄</button>
+  <button type="button" class="tab-fab" id="tabVision" aria-label="AI 拍照紀錄">
+    <span class="fab-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+    <span class="fab-label">AI 拍照</span>
+  </button>
+  <button type="button" data-t="care"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i>提醒</button>
+  <button type="button" data-t="passport"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h6M13 14h4"/></svg></i>護照</button>
 </nav>
 <div class="sheet" id="sheet"><div class="box" id="sheetbox"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -38,14 +42,28 @@
 <script src="js/db.js"></script>
 <script src="js/platform.js"></script>
 <script src="js/core.js"></script>
+<script src="js/ui-chrome.js"></script>
+<script src="js/premium-ux.js"></script>
 <script src="js/pets.js"></script>
 <script src="js/track.js"></script>
 <script src="js/care.js"></script>
 <script src="js/passport.js"></script>
 <script src="js/summary.js"></script>
+<script src="js/sos-card.js"></script>
 <script src="js/sos.js"></script>
+<script src="js/ai-safety.js"></script>
+<script src="js/ai-normalize.js"></script>
+<script src="js/ai-client.js"></script>
+<script src="js/ai-local.js"></script>
+<script src="js/quick-observe.js"></script>
 <script src="js/home.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/ai-preventive.js"></script>
+<script src="js/next-action.js"></script>
+<script src="js/weekly.js"></script>
+<script src="js/vet-pack.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/boot.js"></script>
 </body>
 </html>
