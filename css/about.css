@@ -127,3 +127,22 @@ h2::after{content:"";display:block;width:56px;height:3px;margin:12px auto 0;bord
   .qr-desktop{text-align:center}
   .qr-pair{justify-content:center}
 }
+
+/* 贊助區塊（介紹頁，位於「三種方式開始使用」與「常見問題」之間） */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sponsor{padding-top:64px}
+.sponsor-card{position:relative;max-width:860px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:22px;background:linear-gradient(135deg,#fffaf0 0%,#f6ecd6 100%);border:1px solid #e2d2ae;box-shadow:0 10px 28px rgba(90,66,20,.08)}
+.sponsor-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,74,.35);border-radius:16px;pointer-events:none}
+.sponsor-bobby{flex:none;width:88px;height:88px;border-radius:22px;box-shadow:0 4px 12px rgba(90,66,20,.14)}
+.sponsor-copy{flex:1;min-width:0}
+.sponsor-copy h2{margin:0 0 6px;text-align:left;font-size:clamp(21px,2.4vw,26px)}
+.sponsor-copy h2::after{display:none}
+.sponsor-copy p{margin:0;color:#5a5142;font-size:16px}
+.btn-sponsor{position:relative;flex:none;min-height:50px;padding:0 28px;border-radius:999px;background:var(--navy);color:var(--gold-l);border:1.5px solid var(--gold);font-size:17px;box-shadow:0 6px 16px rgba(22,29,46,.18)}
+.btn-sponsor:hover{background:var(--navy2);transform:translateY(-1px)}
+@media (max-width:760px){
+  .sponsor{padding-top:48px}
+  .sponsor-card{flex-direction:column;text-align:center;gap:14px;padding:26px 20px 24px}
+  .sponsor-copy h2{text-align:center}
+  .btn-sponsor{width:100%;max-width:280px}
+}
