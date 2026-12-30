@@ -87,6 +87,22 @@ function multiSheet(){ const names=[...new Set(S.pets.flatMap(p=>items(p).map(i=
    <div class="f"><label>毛孩</label>${S.pets.map(p=>`<label class="check"><input type="checkbox" name="p" value="${p.id}" checked><span>${esc(p.name)}</span></label>`).join('')}</div>
    <button class="btn full">一起記錄</button></form>`, box=>{ box.querySelector('#mf').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const nm=fd.get('it'); const ps=fd.getAll('p').map(id=>PC.pet(id)).filter(Boolean); if(!ps.length) return;
      const res=await checkIn(ps,{id:'x',name:nm}); closeSheet(); (PC.rerender||render)(); toast(`${ps.length} 隻已記錄「${esc(nm)}」`, async()=>{ for(const x of res) await delLog(x.l.id); render(); }); }; }); }
+/* 網站商店下載連結：只在網頁版顯示。這份 JS 也會打包進原生 iOS／Android App，原生 App 內不顯示商店連結（iOS App 連到 Google Play 可能被退件）。 */
+function isNativeAppShell(){
+  try{
+    const cap=window.Capacitor;
+    if(cap&&typeof cap.isNativePlatform==='function'&&cap.isNativePlatform()) return true;
+    const proto=location.protocol;
+    if(proto==='capacitor:'||proto==='ionic:') return true;
+    if(proto!=='http:'&&proto!=='https:') return true;
+    if(cap&&location.hostname==='localhost') return true;
+  }catch(e){ return true; }
+  return false;
+}
+function storeDownloadHtml(){
+  if(isNativeAppShell()) return '';
+  return `<div class="store-dl" id="storeDownload"><span class="store-dl-label">下載 App</span><a href="https://apps.apple.com/tw/app/id6825632492" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=tw.petcare.app" target="_blank" rel="noopener">Google Play</a></div>`;
+}
 function settingsSheet(){
   const ic=(n)=> (PC.UI&&PC.UI.ico)?PC.UI.ico(n,22):'';
   openSheet(`<div class="shead"><h2>設定</h2><button class="x" data-close>✕</button></div>
@@ -95,6 +111,7 @@ function settingsSheet(){
    ${PC.AIPrev?PC.AIPrev.settingsButtonsHtml():''}
    ${PC.Intro&&PC.Intro.settingsBtnHtml?PC.Intro.settingsBtnHtml(ic):''}
    <a class="big-btn orange" id="fb" href="#">${ic('msg')} <span>意見回饋<small>在 App 內寫下想法或問題</small></span></a>
+   ${storeDownloadHtml()}
    <div class="srcs" style="text-align:center">寵物健康護照 v${APP_VERSION}・本 app 不提供醫療建議，有疑慮請聯絡獸醫。</div>
    <div class="srcs" style="text-align:center"><a id="legalPrivacy" href="https://torotyas.github.io/Percare/privacy.html" target="_blank" rel="noopener">隱私權政策</a><a id="legalTerms" href="https://torotyas.github.io/Percare/terms.html" target="_blank" rel="noopener">使用條款</a></div>
    <div class="srcs" style="text-align:center">© 2026 凱波工作室 Kaibo Studio</div>`, box=>{

@@ -212,3 +212,7 @@ details.raw{margin:10px 0;font-size:13px;color:var(--sub)}details.raw pre{white-
 .fb-done p{font-size:14px;color:#5c5346;line-height:1.6;margin:0 0 16px}
 .fb-sum{text-align:left;background:#faf6ec;border:1px dotted var(--line,#d8c9a8);border-radius:4px;padding:8px 12px;font-size:13px;color:#5c5346;margin:0 0 16px;line-height:1.6}
 .fb-ta{min-height:132px;resize:none}
+/* 設定頁底部「下載 App」（只在網頁版插入） */
+.store-dl{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 2px;font-size:13px;color:var(--sub)}
+.store-dl .store-dl-label{margin-right:2px}
+.store-dl a{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--txt);text-decoration:none;font-weight:600;line-height:1.4}
