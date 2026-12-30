@@ -23,3 +23,4 @@
 | D-17 | 2026-12-30 12:08 | Kai 同意把 Playwright 與 Lighthouse 加入測試流程：Playwright 以 390 與 360 寬、中文與英文拍完整頁面回歸截圖 | Kai 本人確認，由指揮官助理轉達；自動完成畫面回歸與 App／速度檢查 | 採用 |
 | D-18 | 2026-12-30 12:08 | Kai 同意定時檢查 https://petcare-ai-gold.vercel.app/api/analyze 與 https://torotyas.github.io/Percare/ 是否在線，異常時發出通知；Uptime Kuma 延後到有持續開機的主機再做 | Kai 本人確認，由指揮官助理轉達；Uptime Kuma 需要一直運作的伺服器 | 採用 |
 | D-19 | 2026-12-30 12:12 | Kai 同意下一版三項都做：AI 備援模型（D-16）、App 內意見回饋與錯誤回報（D-15）、加入「找附近」Google 地圖按鈕；定時上線檢查先設定 | Kai 回覆「三個都做，上線檢查先設」。細部規則與設計稿仍須 Kai 核准後才寫程式 | 採用 |
+| D-20 | 2026-12-30 13:57 | Kai 決定回饋與錯誤回報改用 Vercel Marketplace 建立的 Neon Postgres（免費方案 `free_v3`），建立獨立的測試庫 `petcare-diag-test`（Preview／Development）與正式庫 `petcare-diag-prod`（Production），與雲歸 SkyHome 的 Supabase 專案完全分開；取代 13:54 暫定放進 SkyHome 獨立區的方案 | Kai 回覆「改用 Vercel 開的 Neon，分開管理」；不付費、不動 SkyHome、僅伺服器端寫入 | 採用 |

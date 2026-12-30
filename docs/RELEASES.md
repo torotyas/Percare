@@ -203,9 +203,9 @@ Kai 指示修正（t297u）。已套進 `/workspace/petcare-app`，並同步主�
 - 版本號：網頁 `APP_VERSION` 1.2.0、Service Worker `petcare-v26-1.2.0`；Android `versionName` 1.2.0、`versionCode` 10；iOS `MARKETING_VERSION` 1.2.0、`CURRENT_PROJECT_VERSION` 5（Codemagic 建置時仍自動 +1）。
 - 變更項目：
   - NV-01：OpenRouter 備援分流（文字優先 `z-ai/glm-5.3:free`，影像優先 `google/gemma-4-31b-it:free`，影像不送純文字模型）。
-  - NV-02：設定頁「意見回饋」改開 App 內表單（5～1000 字必填、email 選填）、自動錯誤回報、三層個資過濾（含 15 位晶片與電話）、Vercel `/api/diagnostics` 與 Supabase SQL 遷移檔 `supabase/app_diagnostics.sql`（RLS 開啟）。
+  - NV-02：設定頁「意見回饋」改開 App 內表單（5～1000 字必填、email 選填）、自動錯誤回報、三層個資過濾（含 15 位晶片與電話）、Vercel `/api/diagnostics` 與 Neon Postgres 免費方案（D-20，新加坡 `sin1`，測試庫 `petcare-diag-test`／正式庫 `petcare-diag-prod` 分開，遷移檔 `db/app_diagnostics.sql`，RLS 開啟）。
   - NV-03：首頁與緊急就醫頁新增「附近動物醫院」「寵物友善地點」Google 地圖搜尋按鈕（不讀取位置）。
   - 本地 `privacy.html` 已依 `PRIVACY-DRAFT-next.md` 更新（尚未部署至 GitHub Pages）。
-- Vercel 預覽網址：`https://petcare-5emcl05xh-toro-d2b5.vercel.app`（正式別名 `petcare-ai-gold.vercel.app` 未更動）。
-- 測試紀錄：T-022（135/135 自動＋Playwright 回歸）、T-023（預覽＋真資料 AI 備援）、T-024（Lighthouse）。
-- 上架前待辦：解決 Supabase 免費 2 專案上限（I-009）並寫入 Vercel 環境變數；部署 `privacy.html` 至 GitHub Pages；更新兩家商店隱私欄位（加填電子郵件地址與診斷）；補填 Apple 年齡分級兩新題（分享位置＝否、交友與感情＝無，期限 2027-01-15）；依 PUBLISH-FLOW 推送與送審。
+- Vercel 預覽網址：`https://petcare-ffus7u5uy-toro-d2b5.vercel.app`（正式別名 `petcare-ai-gold.vercel.app` 未更動）。
+- 測試紀錄：T-022（135/135 自動＋Playwright 回歸）、T-023（預覽＋真資料 AI 備援）、T-024（Lighthouse）、T-025（136/136 自動測試含 Neon）、T-026（預覽 `/api/diagnostics` Neon 實寫與測試／正式隔離驗證）。
+- 上架前待辦：部署 `privacy.html` 至 GitHub Pages；更新兩家商店隱私欄位（加填電子郵件地址與診斷）；補填 Apple 年齡分級兩新題（分享位置＝否、交友與感情＝無，期限 2027-01-15）；依 PUBLISH-FLOW 推送與送審。

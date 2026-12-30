@@ -12,4 +12,4 @@
 | I-006 | 助理 | 2026-12-29 | — | 公開的 GitHub Pages 隱私權政策仍是 2026-10-22 版，沒有 AI 說明；含 AI 說明的版本只在 Vercel 預覽站 | 已修好 | 1.1.0 | — |
 | I-007 | 助理 | 2026-12-29 | — | 沒有使用條款頁（terms） | 已修好 | 1.1.0 | — |
 | I-008 | 助理 | 2026-12-29 | — | 本機預覽伺服器測試 AI 拍照時，`/api/analyze` 回 404（本機沒有 Proxy），畫面顯示「無法自動辨識」。只影響本機測試，不影響線上或原生版 | 待處理（測試環境限制） | — | — |
-| I-009 | 助理（建立 1.2.0 Supabase 專案時） | 2026-12-30 | — | Supabase 帳號 torotyas 已達免費方案 2 專案上限（現有 Skyhome 與 Skyhome-test），無法免費建立 petcare-diag-test 與 petcare-diag-prod；`/api/diagnostics` 暫回 503 `storage_not_configured` | 待處理 | — | — |
+| I-009 | 助理（建立 1.2.0 Supabase 專案時） | 2026-12-30 | — | Supabase 帳號 torotyas 已達免費方案 2 專案上限（現有 Skyhome 與 Skyhome-test），無法免費建立 petcare-diag-test 與 petcare-diag-prod；`/api/diagnostics` 曾暫回 503 `storage_not_configured` | 已解決 | 2026-12-30 | 依 D-20 改用 Vercel Marketplace Neon Free 建立獨立測試庫 `petcare-diag-test` 與正式庫 `petcare-diag-prod`，已實測通過（T-025、T-026） |

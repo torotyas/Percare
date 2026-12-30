@@ -219,7 +219,7 @@
 
 ## 1.2.0 細部規則（2026-12-30 13:07 Kai 核准，實作於預覽分支）
 
-狀態：已核准並實作（預覽驗收中，尚未推上主線或送審）。Kai 於 2026-12-30 13:07 核准設計稿、核准使用 Supabase（測試／正式分開）、並核准保留選填 email 欄（商店隱私欄位同步加填 email 與診斷）。主要實作檔：`lib/providers.js`、`js/diagnostics.js`、`lib/diagnostics-scrub.js`、`api/diagnostics.js`、`supabase/app_diagnostics.sql`、`js/ui-chrome.js`、`js/home.js`、`js/sos.js`。規則編號 NV-01～NV-03。不更動「鎖定版面」七項：首頁的「找附近」放在頁面內容最下方「緊急求助」之後，不碰封面頁首、底部分頁與 FAB 留白。
+狀態：已核准並實作（預覽驗收中，尚未推上主線或送審）。Kai 於 2026-12-30 13:07 核准設計稿、核准資料庫測試／正式分開（2026-12-30 13:57 依 D-20 改採 Vercel Marketplace Neon Postgres 免費方案，完全獨立於 SkyHome）、並核准保留選填 email 欄（商店隱私欄位同步加填 email 與診斷）。主要實作檔：`lib/providers.js`、`js/diagnostics.js`、`lib/diagnostics-scrub.js`、`api/diagnostics.js`、`supabase/app_diagnostics.sql`、`js/ui-chrome.js`、`js/home.js`、`js/sos.js`。規則編號 NV-01～NV-03。不更動「鎖定版面」七項：首頁的「找附近」放在頁面內容最下方「緊急求助」之後，不碰封面頁首、底部分頁與 FAB 留白。
 
 ### NV-01　AI 備援模型分流（D-16，FEATURES 第 18 項）
 
@@ -272,11 +272,11 @@
 - 診斷腳本在主程式之前載入。
 - 使用者選「不使用 AI」不影響錯誤回報；錯誤回報不是使用量分析，不記錄操作行為（D-14）。
 
-**接收位置（提案，尚未建立）**
-- 接收端點：在既有 Vercel 專案 `toro-d2b5/petcare-ai` 新增 `/api/diagnostics`（POST；GET 回 405）。原生 App 從 App 內載入網頁，須使用完整網址 `https://petcare-ai-gold.vercel.app/api/diagnostics`，與 `/api/analyze` 相同做法。沿用 CORS 白名單、請求大小上限（12000 位元組）與 IP 頻率限制（同一來源 10 分鐘 30 筆）。
-- 儲存：依共用指南使用 Supabase 資料表 `app_diagnostics`，RLS 開啟且不建政策，只有開發者能在後台查看。寵物健康護照目前沒有使用 Supabase；若採用，依 RULES「測試與正式資料庫分開」開測試與正式兩個免費專案。
-- 建立任何後端資源前須經 Kai 同意；本次只寫提案。
-- 正式紀錄不主動刪除；保存期限若要設定，由 Kai 決定。
+**接收位置（已依 D-20 建立，預覽測試通過）**
+- 接收端點：既有 Vercel 專案 `toro-d2b5/petcare-ai` 的 `POST /api/diagnostics`，僅透過伺服器端 `DATABASE_URL`（`@neondatabase/serverless`）寫入。
+- 儲存：透過 Vercel Marketplace 建立的 Neon Postgres 免費方案（`free_v3`，新加坡 `sin1`），資料表 `public.app_diagnostics`（遷移檔 `db/app_diagnostics.sql`），RLS 開啟、無任何公開政策、收回 `PUBLIC` 權限，並附寫入前個資過濾觸發器。
+- 測試與正式分開：測試庫 `petcare-diag-test`（僅連結 Preview／Development）與正式庫 `petcare-diag-prod`（僅連結 Production）；自動測試與預覽站永不寫正式庫。
+- 正式紀錄不主動刪除；保存期限若要設定，由 Kai 決定（手動清理 SQL 記錄於 `db/app_diagnostics.sql` 註解）。
 
 **上架隱私欄位**
 - 加入錯誤回報後，App Store 隱私標籤須加「診斷」（當機資料、其他診斷資料），Google Play 資料安全須加「應用程式資訊和效能：當機記錄、診斷」；皆為不連結身分、不用於追蹤。送下一版前再請 Kai 確認。

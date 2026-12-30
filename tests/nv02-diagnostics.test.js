@@ -140,19 +140,19 @@ test('NV-02 端點：405、400、413、429、200 與 503', async () => {
     delete process.env.DIAG_RATE_LIMIT_MAX;
   }
 
-  // Missing Supabase env -> 503
-  const prevUrl = process.env.SUPABASE_URL;
-  const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  delete process.env.SUPABASE_URL;
-  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Missing DATABASE_URL / POSTGRES_URL env -> 503
+  const prevDb = process.env.DATABASE_URL;
+  const prevPg = process.env.POSTGRES_URL;
+  delete process.env.DATABASE_URL;
+  delete process.env.POSTGRES_URL;
   try{
     res = mockRes();
     await diagApi({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.10' }, body: { kind: 'error', category: 'ai', code: 'ai_timeout', message: 'timeout' } }, res);
     assert.equal(res.statusCode, 503);
     assert.equal(res.json().error, 'storage_not_configured');
   } finally {
-    if(prevUrl != null) process.env.SUPABASE_URL = prevUrl;
-    if(prevKey != null) process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+    if(prevDb != null) process.env.DATABASE_URL = prevDb;
+    if(prevPg != null) process.env.POSTGRES_URL = prevPg;
   }
 });
 
@@ -172,10 +172,46 @@ test('NV-02 用戶端：去重、每分鐘 6 筆上限、忽略無害訊息、ma
   assert.ok(mailto.includes(encodeURIComponent('測試意見回饋')));
 });
 
-test('NV-02 SQL 遷移檔：開啟 RLS、收回 anon/authenticated 權限、含 [chip] 過濾與寫入觸發器', () => {
-  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'app_diagnostics.sql'), 'utf8');
+test('NV-02 Neon 寫入器：參數化寫入、reply_email 空值轉 null、錯誤回 502', async () => {
+  const calls = [];
+  const mockSql = async (strings, ...values) => {
+    calls.push({ sql: strings.join('?'), values });
+    return [];
+  };
+  const inserter = diagApi.createNeonInserter(mockSql);
+  const handler = diagApi.createHandler({ insertRow: inserter });
+
+  // report with email
+  let res = mockRes();
+  await handler({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.21' }, body: { kind: 'report', description: '回饋測試內容含五字以上', reply_email: 'kai@example.com', app_version: '1.2.0', platform: 'web' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /insert into public\.app_diagnostics/i);
+  assert.equal(calls[0].values[6], 'kai@example.com');
+
+  // error row -> reply_email must be null
+  res = mockRes();
+  await handler({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.22' }, body: { kind: 'error', category: 'js', code: 'js_err', message: 'boom' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].values[6], null);
+
+  // DB failure -> 502 storage_failed
+  const failHandler = diagApi.createHandler({
+    insertRow: diagApi.createNeonInserter(async () => { throw new Error('conn refused'); }),
+  });
+  res = mockRes();
+  await failHandler({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.23' }, body: { kind: 'error', category: 'ai', code: 'ai_err', message: 'boom' } }, res);
+  assert.equal(res.statusCode, 502);
+  assert.equal(res.json().error, 'storage_failed');
+});
+
+test('NV-02 SQL 遷移檔：Neon Postgres 開啟 RLS、收回 public 權限、reply_email 可空、含 [chip] 過濾與觸發器', () => {
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'db', 'app_diagnostics.sql'), 'utf8');
   assert.match(sql, /enable row level security/i);
-  assert.match(sql, /revoke all on public.app_diagnostics from anon, authenticated, public/i);
+  assert.match(sql, /revoke all on public\.app_diagnostics from public/i);
+  assert.match(sql, /reply_email text default null/i);
   assert.ok(sql.includes("'[chip]'"));
   assert.match(sql, /create trigger app_diagnostics_scrub_trg/i);
+  assert.match(sql, /delete from public\.app_diagnostics where created_at/i);
 });

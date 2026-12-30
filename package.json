@@ -1,0 +1,8 @@
+{
+  "name": "petcare-ai",
+  "private": true,
+  "description": "寵物健康護照（PetCare）Vercel API 伺服器相依套件",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}

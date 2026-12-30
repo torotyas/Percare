@@ -5,3 +5,4 @@
 *.p8
 keystore.properties
 .env*
+node_modules

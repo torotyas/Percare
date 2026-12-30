@@ -313,4 +313,4 @@ Kai 核准將質感版放上預覽站前，先修三處（t312u）：
 - 規則草稿：`RULES.md` NV-03。
 - 設計稿：`/workspace/petcare-next-design/01-home-390.png`、`02-sos-390.png`。
 
-- 實作檔案：`lib/providers.js`、`js/diagnostics.js`、`lib/diagnostics-scrub.js`、`api/diagnostics.js`、`supabase/app_diagnostics.sql`、`js/ui-chrome.js`、`js/home.js`、`js/sos.js`、`privacy.html`。
+- 實作檔案：`lib/providers.js`、`js/diagnostics.js`、`lib/diagnostics-scrub.js`、`api/diagnostics.js`、`db/app_diagnostics.sql`、`js/ui-chrome.js`、`js/home.js`、`js/sos.js`、`privacy.html`。

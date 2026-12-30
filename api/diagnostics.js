@@ -1,7 +1,8 @@
 /* © 2026 凱波工作室 Kaibo Studio
    POST /api/diagnostics — NV-02 意見回饋與自動錯誤回報接收端點。
-   只透過伺服器端 service_role 寫入 Supabase public.app_diagnostics；金鑰絕不暴露給前端。 */
+   只透過 Vercel 伺服器端 DATABASE_URL 寫入 Neon Postgres public.app_diagnostics；連線字串絕不暴露給前端。 */
 'use strict';
+const { neon } = require('@neondatabase/serverless');
 const guard = require('../lib/guard');
 const { sanitizeDiagnosticsRow } = require('../lib/diagnostics-scrub');
 
@@ -55,31 +56,58 @@ function readBody(req, max){
   });
 }
 
+function getDatabaseUrl(){
+  return (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').trim();
+}
+
+function createNeonInserter(sqlClient){
+  return async function insertIntoNeon(row){
+    const replyEmail = row.kind === 'report' && row.reply_email ? row.reply_email : null;
+    const metaJson = JSON.stringify(row.meta || {});
+    try{
+      await sqlClient`
+        insert into public.app_diagnostics (
+          kind, category, code, message, stack, description,
+          reply_email, app_version, platform, locale, route, meta
+        ) values (
+          ${row.kind},
+          ${row.category},
+          ${row.code},
+          ${row.message},
+          ${row.stack},
+          ${row.description},
+          ${replyEmail},
+          ${row.app_version},
+          ${row.platform},
+          ${row.locale},
+          ${row.route},
+          ${metaJson}::jsonb
+        )
+      `;
+      return true;
+    } catch(e){
+      const err = new Error('storage_failed');
+      err.code = 'storage_failed';
+      throw err;
+    }
+  };
+}
+
+let cachedUrl = '';
+let cachedInserter = null;
+
 async function defaultInsertRow(row){
-  const baseUrl = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-  if(!baseUrl || !serviceKey){
+  const url = getDatabaseUrl();
+  if(!url){
     const err = new Error('storage_not_configured');
     err.code = 'storage_not_configured';
     throw err;
   }
-  const res = await fetch(baseUrl + '/rest/v1/app_diagnostics', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'apikey': serviceKey,
-      'Authorization': 'Bearer ' + serviceKey,
-      'Prefer': 'return=minimal',
-    },
-    body: JSON.stringify(row),
-  });
-  if(!res.ok){
-    const err = new Error('storage_failed');
-    err.code = 'storage_failed';
-    err.status = res.status;
-    throw err;
+  if(!cachedInserter || cachedUrl !== url){
+    cachedUrl = url;
+    cachedInserter = createNeonInserter(neon(url));
   }
-  return true;
+  return cachedInserter(row);
 }
 
 function createHandler(deps){
@@ -121,6 +149,7 @@ function createHandler(deps){
 
 const handler = createHandler();
 handler.createHandler = createHandler;
+handler.createNeonInserter = createNeonInserter;
 handler.diagRateLimited = diagRateLimited;
 handler.diagHits = diagHits;
 handler.MAX_BODY = MAX_BODY;

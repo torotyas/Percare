@@ -1,7 +1,6 @@
 -- © 2026 凱波工作室 Kaibo Studio
--- 寵物健康護照 NV-02 診斷紀錄與意見回饋資料表（測試與正式資料庫分開套用）
--- RLS 開啟、沒有任何政策：anon / authenticated 不能讀取、寫入、更新或刪除。
--- 僅由 Vercel 伺服器端透過 service_role 金鑰寫入。
+-- 寵物健康護照 NV-02 診斷紀錄與意見回饋資料表（Neon Postgres，測試與正式資料庫分開套用）
+-- RLS 開啟且無任何公開政策、收回 PUBLIC 權限；僅由 Vercel 伺服器端透過 DATABASE_URL 寫入。
 
 create table if not exists public.app_diagnostics (
   id bigint generated always as identity primary key,
@@ -12,7 +11,7 @@ create table if not exists public.app_diagnostics (
   message text not null default '',
   stack text not null default '',
   description text not null default '',
-  reply_email text not null default '',
+  reply_email text default null,
   app_version text not null default '',
   platform text not null default 'unknown'
     check (platform in ('web','ios-app','android-app','android-twa','ios-web','android-web','desktop','unknown')),
@@ -36,7 +35,7 @@ begin
   end loop;
 end $$;
 
-revoke all on public.app_diagnostics from anon, authenticated, public;
+revoke all on public.app_diagnostics from public;
 
 create or replace function public.app_diagnostics_scrub(p_text text, p_max int)
 returns text language sql immutable set search_path = public as $$
@@ -60,7 +59,7 @@ returns text language sql immutable set search_path = public as $$
     greatest(p_max, 0));
 $$;
 
-revoke all on function public.app_diagnostics_scrub(text, int) from public, anon, authenticated;
+revoke all on function public.app_diagnostics_scrub(text, int) from public;
 
 create or replace function public.app_diagnostics_before_insert()
 returns trigger language plpgsql set search_path = public as $$
@@ -71,13 +70,16 @@ begin
   new.description := case when new.kind = 'report'
     then public.app_diagnostics_scrub(new.description, 1000) else '' end;
   new.reply_email := case when new.kind = 'report'
-    then left(trim(coalesce(new.reply_email, '')), 120) else '' end;
+    then nullif(left(trim(coalesce(new.reply_email, '')), 120), '') else null end;
   return new;
 end $$;
 
-revoke all on function public.app_diagnostics_before_insert() from public, anon, authenticated;
+revoke all on function public.app_diagnostics_before_insert() from public;
 
 drop trigger if exists app_diagnostics_scrub_trg on public.app_diagnostics;
 create trigger app_diagnostics_scrub_trg
   before insert on public.app_diagnostics
   for each row execute function public.app_diagnostics_before_insert();
+
+-- 保存期限與手動清理（正式資料未經 Kai 確認不得刪除；需要時再手動執行）：
+-- delete from public.app_diagnostics where created_at < now() - interval '90 days';
