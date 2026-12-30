@@ -168,3 +168,7 @@ details.raw{margin:10px 0;font-size:13px;color:var(--sub)}details.raw pre{white-
 .print-only{display:none}
 @media print{body.printing>*:not(.sheet){display:none!important}body.printing .sheet{position:static;background:none}body.printing .sheet .box{position:static;transform:none;max-height:none;overflow:visible;max-width:none}body.printing .no-print,body.printing .grab,body.printing .shead{display:none!important}body.printing .print-only{display:block}}
 .care-btn.busy{opacity:.6}.hfilter{margin-bottom:8px}
+/* 設定頁底部「下載 App」（只在網頁版插入） */
+.store-dl{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 2px;font-size:13px;color:var(--sub)}
+.store-dl .store-dl-label{margin-right:2px}
+.store-dl a{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--txt);text-decoration:none;font-weight:600;line-height:1.4}

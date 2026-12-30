@@ -112,3 +112,18 @@ h2::after{content:"";display:block;width:56px;height:3px;margin:12px auto 0;bord
 }
 
 .nw{white-space:nowrap}
+
+/* 桌機版商店 QR（手機改用上方的商店按鈕） */
+.qr-desktop{display:none}
+@media (min-width:768px){
+  .qr-desktop{display:block;margin-top:26px;padding-top:20px;border-top:1px solid rgba(201,162,74,.35)}
+  .qr-title{margin:0 0 12px;font-size:14px;color:#d9cfb8;letter-spacing:.04em}
+  .qr-pair{display:flex;gap:16px}
+  .qr-pair a{display:block;border-radius:14px;line-height:0}
+  .qr-pair a:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+  .qr-pair img{width:136px;height:auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+}
+@media (min-width:768px) and (max-width:900px){
+  .qr-desktop{text-align:center}
+  .qr-pair{justify-content:center}
+}
