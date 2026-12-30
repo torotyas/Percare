@@ -209,3 +209,13 @@ Kai 指示修正（t297u）。已套進 `/workspace/petcare-app`，並同步主�
 - Vercel 預覽網址：`https://petcare-ffus7u5uy-toro-d2b5.vercel.app`（正式別名 `petcare-ai-gold.vercel.app` 未更動）。
 - 測試紀錄：T-022（135/135 自動＋Playwright 回歸）、T-023（預覽＋真資料 AI 備援）、T-024（Lighthouse）、T-025（136/136 自動測試含 Neon）、T-026（預覽 `/api/diagnostics` Neon 實寫與測試／正式隔離驗證）。
 - 上架前待辦：部署 `privacy.html` 至 GitHub Pages；更新兩家商店隱私欄位（加填電子郵件地址與診斷）；補填 Apple 年齡分級兩新題（分享位置＝否、交友與感情＝無，期限 2027-01-15）；依 PUBLISH-FLOW 推送與送審。
+
+
+## Vercel AI 伺服器：備用站 CORS 白名單 — 2026-12-30 18:33 台北時間
+
+- 依 Kai 2026-12-30 18:26 同意（D-23）：`lib/guard.js` 白名單加入 `https://percare.pages.dev`（只加這一個網址）。
+- 部署來源：目前正式部署 `dpl_DhaWSkEskVxAbvrjeVZRDfgEe3qu`（1.2.0 伺服器，`next/1.2.0` `47eb27b`）的原始碼，只改 `lib/guard.js` 與測試；網頁檔案未變。
+- 預覽：`dpl_EfyKmHD7TAoBfpEzHXjFvs4RVkyu`（`https://petcare-p1btmxijc-toro-d2b5.vercel.app`）。
+- 正式：`dpl_ErLizPVJuak7TytK4bZK5tdC6Xfz`（`https://petcare-kz1pdby8y-toro-d2b5.vercel.app`，別名 `https://petcare-ai-gold.vercel.app`）。
+- 回退目標：`dpl_DhaWSkEskVxAbvrjeVZRDfgEe3qu`（`https://petcare-a8x3jq28h-toro-d2b5.vercel.app`）。
+- 測試紀錄：T-036。

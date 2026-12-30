@@ -41,6 +41,16 @@ test('CORS 允許 GitHub Pages、localhost、Vercel 預覽', () => {
   assert.equal(guard.originAllowed('https://evil.example'), false);
 });
 
+test('CORS 允許 Cloudflare Pages 備用站，拒絕相似網域', () => {
+  assert.equal(guard.originAllowed('https://percare.pages.dev'), true);
+  assert.equal(guard.originAllowed('https://torotyas.github.io'), true);
+  assert.equal(guard.originAllowed('https://percare.pages.dev.evil.com'), false);
+  assert.equal(guard.originAllowed('https://x.percare.pages.dev'), false);
+  assert.equal(guard.originAllowed('http://percare.pages.dev'), false);
+  assert.equal(guard.originAllowed('https://percare.pages.dev:8443'), false);
+  assert.equal(guard.originAllowed('https://evil.example'), false);
+});
+
 test('IP 速率限制', () => {
   process.env.PROXY_RATE_LIMIT_MAX = '3';
   assert.equal(guard.rateLimited('1.1.1.1'), false);
