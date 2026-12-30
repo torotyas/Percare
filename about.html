@@ -87,6 +87,9 @@
 <meta name="google-site-verification" content="eyKAZyPq0QuDpcR6spgmm5TnOhNrKsqg7v3u0R4lWL8" />
 <meta name="msvalidate.01" content="DF99834F0625C62E980981832DC690D3" />
 <!-- 主站 https://percare.pages.dev 的 Search Console／Bing 驗證碼放在這一行下方（每個資源各有新的驗證碼）；上面兩個是 github.io 的驗證碼，保留不動 -->
+<!-- 商業內容（贊助、之後的聯盟連結）只在主站 percare.pages.dev 顯示；github.io 等其他網址預設隱藏，避免閃現 -->
+<style>html:not(.commercial-ok) [data-commercial]{display:none!important}</style>
+<script>if(location.hostname==='percare.pages.dev')document.documentElement.classList.add('commercial-ok')</script>
 </head>
 <body>
 <header class="top">
@@ -170,7 +173,7 @@
     </div>
   </section>
 
-  <section class="sponsor wrap" aria-labelledby="sp-title">
+  <section class="sponsor wrap" aria-labelledby="sp-title" data-commercial>
     <div class="sponsor-card">
       <img class="sponsor-bobby" src="icons/icon-192.png" width="96" height="96" alt="" loading="lazy">
       <div class="sponsor-copy">
@@ -196,7 +199,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="頁尾連結"><a href="https://percare.pages.dev/">網頁版</a><a href="https://percare.pages.dev/privacy">隱私權政策</a><a href="https://percare.pages.dev/terms">使用條款</a><a href="https://portaly.cc/kai.pobi666/support" target="_blank" rel="noopener">贊助支持</a></nav>
+    <nav aria-label="頁尾連結"><a href="https://percare.pages.dev/">網頁版</a><a href="https://percare.pages.dev/privacy">隱私權政策</a><a href="https://percare.pages.dev/terms">使用條款</a><a href="https://portaly.cc/kai.pobi666/support" target="_blank" rel="noopener" data-commercial>贊助支持</a></nav>
     <p>© 2026 凱波工作室 Kaibo Studio</p>
   </div>
 </footer>
