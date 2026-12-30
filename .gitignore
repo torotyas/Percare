@@ -4,4 +4,4 @@
 *.pem
 *.p8
 keystore.properties
-node_modules/
+.env*

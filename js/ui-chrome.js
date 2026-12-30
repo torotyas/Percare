@@ -48,7 +48,11 @@ megaphone:'<path d="M3 11v2a2 2 0 0 0 2 2h1l7 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d
 clipboard:'<rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.8h1.2A2 2 0 0 1 19.2 6.8v13a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2v-13A2 2 0 0 1 6.8 4.8H8"/>',
 smartphone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
-  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  ext:'<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  checkCircle:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>'
 };
 function ico(name,size,cls){
   size=size||20; cls=cls||'i';
@@ -357,6 +361,20 @@ function observeVisa(){
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',observeVisa);
 else observeVisa();
 
+
+function nearbyHtml(where){
+  const vetUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('附近動物醫院');
+  const friendlyUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('寵物友善地點');
+  return '<section class="near" aria-label="找附近" data-near="'+(where||'home')+'">'+
+    '<div class="near-h"><b>找附近</b><small>開啟 Google 地圖搜尋</small></div>'+
+    '<div class="near-grid">'+
+      '<a class="near-btn" href="'+vetUrl+'" target="_blank" rel="noopener"><span class="nb-ext">'+ico('ext',14)+'</span><span class="nb-ico">'+ico('pin',20)+'</span><b>附近動物醫院</b><small>一般門診與看診</small></a>'+
+      '<a class="near-btn" href="'+friendlyUrl+'" target="_blank" rel="noopener"><span class="nb-ext">'+ico('ext',14)+'</span><span class="nb-ico">'+ico('paw',20)+'</span><b>寵物友善地點</b><small>餐廳、住宿、公園</small></a>'+
+    '</div>'+
+    '<div class="near-note">地圖會依你在 Google 地圖的位置顯示結果；本 App 不讀取也不保存你的位置。</div>'+
+  '</section>';
+}
+
 PC.UI={ico,icolabel,sosStamp,sparkline,gauge,dateSub,largeTitle,weightsOf,petHero,coverHeader,seal,mascotTip,mascotSvg,
-  decorateTrack,enhanceVisa,bareName,careIcon,passportNo,attnStamp,vaccineStamps,poodlePortrait};
+  decorateTrack,enhanceVisa,bareName,careIcon,passportNo,attnStamp,vaccineStamps,poodlePortrait,nearbyHtml};
 })();

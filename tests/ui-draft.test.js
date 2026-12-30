@@ -116,12 +116,12 @@ test('首頁頂部為方案 C：置中標題、無大圓章、小設定與縮小
 test('草稿已接入下一件事、每週小結、看診一頁與使用介紹腳本', () => {
   const html = read('index.html');
   const sw = read('sw.js');
-  for (const f of ['js/next-action.js','js/weekly.js','js/vet-pack.js','js/intro.js']) {
+  for (const f of ['js/diagnostics.js','js/next-action.js','js/weekly.js','js/vet-pack.js','js/intro.js']) {
     assert.match(html, new RegExp(f.replace('.','\\.')));
     assert.match(sw, new RegExp(f.replace('.','\\.')));
     assert.ok(require('fs').existsSync(require('path').join(root, f)));
   }
-  assert.match(sw, /const VER='petcare-v25-1\.1\.0'/);
+  assert.match(sw, /const VER='petcare-v26-1\.2\.0'/);
   assert.match(sw, /img\/doudou\.webp/);
 });
 

@@ -16,3 +16,10 @@
 | D-10 | 2026-12-29 | 原生 1.1.0 放在分支 `release/1.1.0`，標籤 `ios-v1.1.0` 指向該分支的 commit；不推 `main` | codemagic.yaml 只依 `ios-v*` 標籤觸發，沒有限定分支，所以不需要推 `main` | 採用 |
 | D-11 | 2026-12-29 | Percare `main` 只更新 `privacy.html` 並新增 `terms.html`，讓商店有公開網址；1.1.0 網頁程式放 `ai-preventive`，不改線上 1.0.1 | GitHub Pages 由 `main` 提供；商店需要公開的隱私權政策與使用條款網址 | 採用 |
 | D-12 | 2026-12-29 | App 內隱私權政策與使用條款連結指向 GitHub Pages 公開網址；設定頁底部新增兩個連結 | 商店與 App 內看到的是同一份公開文件 | 採用 |
+| D-13 | 2026-12-29 14:19 | Kai 決定錯誤回報（上架總清單 C-07，依 /workspace/app-dev-playbook/ERROR-REPORTING.md）放進下一版，不放進 1.1.0 | Kai 回覆「好」；不併入已準備中的 1.1.0 | 採用 |
+| D-14 | 2026-12-30 12:08 | Kai 決定使用量分析（Umami）只放在官網；App 不加使用量分析、維持不追蹤，商店隱私標籤不因此變更 | Kai 本人確認，由指揮官助理轉達；維持 App 不追蹤的承諾 | 採用 |
+| D-15 | 2026-12-30 12:08 | Kai 決定做 App 內的簡單使用者回饋表單，與 D-13 的錯誤回報一起做；不使用 Formbricks 或 Chatwoot | Kai 本人確認，由指揮官助理轉達；一人公司以簡單表單即可 | 採用 |
+| D-16 | 2026-12-30 12:08 | Kai 決定維持 Gemini 主力鏈；在 OpenRouter 備援層加入 z-ai/glm-5.3:free（文字）與 google/gemma-4-31b-it:free（影像）。金鑰維持只放在 Vercel 伺服器端。隱私權政策須寫明免費模型的資料使用方式：送出的資料可能被記錄或用於訓練 | Kai 本人確認，由指揮官助理轉達；Gemini 讀取飼料標示與糞便照片較可靠，另增免費備援並向使用者揭露 | 採用 |
+| D-17 | 2026-12-30 12:08 | Kai 同意把 Playwright 與 Lighthouse 加入測試流程：Playwright 以 390 與 360 寬、中文與英文拍完整頁面回歸截圖 | Kai 本人確認，由指揮官助理轉達；自動完成畫面回歸與 App／速度檢查 | 採用 |
+| D-18 | 2026-12-30 12:08 | Kai 同意定時檢查 https://petcare-ai-gold.vercel.app/api/analyze 與 https://torotyas.github.io/Percare/ 是否在線，異常時發出通知；Uptime Kuma 延後到有持續開機的主機再做 | Kai 本人確認，由指揮官助理轉達；Uptime Kuma 需要一直運作的伺服器 | 採用 |
+| D-19 | 2026-12-30 12:12 | Kai 同意下一版三項都做：AI 備援模型（D-16）、App 內意見回饋與錯誤回報（D-15）、加入「找附近」Google 地圖按鈕；定時上線檢查先設定 | Kai 回覆「三個都做，上線檢查先設」。細部規則與設計稿仍須 Kai 核准後才寫程式 | 採用 |

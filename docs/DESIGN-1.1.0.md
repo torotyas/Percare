@@ -628,3 +628,7 @@ Kai 核准質感升級與特色互動後，在護照主題之上另加覆寫層�
 - 分段切換：`js/home.js` 的 `.care-seg`／`.care-seg-btn.on`（樣式在 `css/theme-premium.css`）。預設「今日打卡」顯示 `care-grid`；「紀錄」「項目」在同區切換面板，選中後維持，直到再切換。
 - 症狀觀察：`js/quick-observe.js` 的 `cardHtml` 改為 `data-obs-quick="symptom"` 加 `data-obs-open` 展開，與飲水／排便同一 `.obs-item` 結構。
 - 雲端優先：`js/ai-preventive.js` 新增 `shouldUseCache`／`isCloudSource`。`fillTrend`／`fillPlan`／`fillBrief` 忽略 `source:'local'` 或 `fallback` 的快取。Proxy 仍為 Gemini → OpenRouter → Groq（`api/analyze.js`）。結果頁 `sourceLabel` 在 gemini 顯示「雲端 AI」，openrouter／groq／cloudflare 顯示「雲端 AI（備援）」。
+
+## 下一版（2026-12-30）
+
+- 下一版另寫設計稿，功能範圍與流程見 `FEATURES.md` 第 17、18 項及 `ROADMAP.md`「下一版」。本稿只記錄 1.1.0 的設計。

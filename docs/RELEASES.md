@@ -8,9 +8,9 @@
 
 # 寵物健康護照版本紀錄
 
-最後更新：2026-12-01（台北時間 Asia/Taipei）。雜湊只用來核對正式環境進入檔。日期不確定就留空，不要編造。下列日期已換算為台北時間。Git 標籤：網頁 repo `torotyas/Percare` 目前沒有版號標籤；原生 repo `torotyas/petcare-native` 可查到 `ios-v1.0.1`。
+最後更新：2026-12-30（台北時間 Asia/Taipei）。雜湊只用來核對正式環境進入檔。日期不確定就留空，不要編造。下列日期已換算為台北時間。Git 標籤：網頁 repo `torotyas/Percare` 目前沒有版號標籤；原生 repo `torotyas/petcare-native` 可查到 `ios-v1.0.1`。
 
-目前可用版：1.0.1（網頁 GitHub Pages、Google Play、App Store）。後續版本失敗時，回退到此版。
+目前可用版：商店 1.1.0（見文末「1.1.0 商店上架」）；網頁 GitHub Pages 1.0.1。下方各早期段落記錄的是當時狀態。
 
 識別資料（1.0.1）：
 
@@ -29,7 +29,8 @@
 | 0.3.3 | 2026-10-22 15:17 | Percare `12eb22c` | commit | 修正 iOS 連點／雙指縮放 | 0.3.2 |
 | 0.3.4 | 2026-10-22 15:23 | Percare `cbf7385` | commit | OCR 下載前須使用者同意 | 0.3.3 |
 | 1.0 | 原生設定 2026-10-22 15:27；Android 封閉測試送出 2026-10-28；iOS App Store 上架 2026-11-03 22:14；Play 正式權限 2026-11-07 | 原生 `795f40c`；Android versionCode 7，AAB `petcare-release-1.0-7.aab`；網頁內容對應 0.3.4，商店版號 1.0 | 同上 | 三端對外 1.0、iOS 最低版本 15、名稱「寵物健康護照」 | 0.3.1／0.3.4 |
-| 1.0.1（目前可用） | 網頁 2026-11-09 21:20；Android 商店列出更新日期 2026-11-09；iOS 送審約 2026-11-09 22:25，上架 2026-11-10 04:35；2026-11-11 確認三端皆已上線 | Percare `38bda73`；原生 `c6eae75` + 標籤 `ios-v1.0.1`；Android versionCode 8 | 見上方 1.0.1 識別資料 | 新圖示；三端顯示名稱統一為「寵物健康護照」 | 1.0 |
+| 1.0.1 | 網頁 2026-11-09 21:20；Android 商店列出更新日期 2026-11-09；iOS 送審約 2026-11-09 22:25，上架 2026-11-10 04:35；2026-11-11 確認三端皆已上線 | Percare `38bda73`；原生 `c6eae75` + 標籤 `ios-v1.0.1`；Android versionCode 8 | 見上方 1.0.1 識別資料 | 新圖示；三端顯示名稱統一為「寵物健康護照」 | 1.0 |
+| 1.1.0（商店） | 2026-12-29～2026-12-30 | `torotyas/petcare-native` `release/1.1.0`；標籤 `ios-v1.1.0` | Android versionCode 9；iOS build 4 | 見文末「1.1.0 商店上架」 | 1.0.1 |
 
 1.0.2 尚未開發、尚未發布。
 
@@ -182,3 +183,29 @@ Kai 指示修正（t297u）。已套進 `/workspace/petcare-app`，並同步主�
 - App 內連結：AI 使用前說明的「查看隱私權政策」改為公開網址 https://torotyas.github.io/Percare/privacy.html；設定頁底部新增「隱私權政策」與「使用條款」連結（https://torotyas.github.io/Percare/terms.html）。`tests/ai-consent-choice-pw.test.js` 的連結檢查同步改為公開網址。原生 `www/` 已重新同步。
 - 推送前以全新 clone 的 `release/1.1.0` 依 codemagic.yaml 順序跑 `npm ci`、`npx cap sync ios`、`node scripts/check-native.mjs`，全部通過（F-11）。
 - iOS Codemagic 建置：本次只推送，尚未確認建置是否開始（見 TESTLOG）。
+
+## 1.1.0 商店上架 — 2026-12-30 台北時間核對
+
+- Google Play：1.1.0（versionCode 9）於 2026-12-29 16:35（台北時間）發布，100% 推出；同時更新商店頁與資料安全表單。資料安全表單內容：健康資訊與照片，只做暫時處理，會分享給第三方 AI，使用者可選擇不用，傳輸加密。
+- App Store：1.1.0（build 4）於 2026-12-29 16:27（台北時間）送審；2026-12-30 已審核通過、可供發佈（Approved / Ready for Distribution），設定為自動上架。
+- App Store 隱私權標籤已發佈：健康與照片，用於 App 功能，不連結使用者身分，不追蹤。
+- 舊的 6.1 吋 iPhone 截圖已刪除，改用新的 6.9 吋截圖。
+- 網頁 GitHub Pages 仍是 1.0.1（最後紀錄 T-017）。
+- 後續回退目標：1.0.1。
+- 核對紀錄：T-019。
+- 待辦：
+  - Apple 年齡分級新增兩題：分享位置＝否，交友與感情＝無。等建立下一個版本時填寫，期限 2027-01-15。
+  - Android 實機從 1.0.1 升級到 1.1.0、確認舊資料保留：尚未執行。
+
+## 1.2.0 預覽草稿（未推送／未送審）— 2026-12-30
+
+- 狀態：**本地預覽驗收中**（尚未推送 GitHub、未打標籤、未觸發商店建置、未送審）。
+- 版本號：網頁 `APP_VERSION` 1.2.0、Service Worker `petcare-v26-1.2.0`；Android `versionName` 1.2.0、`versionCode` 10；iOS `MARKETING_VERSION` 1.2.0、`CURRENT_PROJECT_VERSION` 5（Codemagic 建置時仍自動 +1）。
+- 變更項目：
+  - NV-01：OpenRouter 備援分流（文字優先 `z-ai/glm-5.3:free`，影像優先 `google/gemma-4-31b-it:free`，影像不送純文字模型）。
+  - NV-02：設定頁「意見回饋」改開 App 內表單（5～1000 字必填、email 選填）、自動錯誤回報、三層個資過濾（含 15 位晶片與電話）、Vercel `/api/diagnostics` 與 Supabase SQL 遷移檔 `supabase/app_diagnostics.sql`（RLS 開啟）。
+  - NV-03：首頁與緊急就醫頁新增「附近動物醫院」「寵物友善地點」Google 地圖搜尋按鈕（不讀取位置）。
+  - 本地 `privacy.html` 已依 `PRIVACY-DRAFT-next.md` 更新（尚未部署至 GitHub Pages）。
+- Vercel 預覽網址：`https://petcare-5emcl05xh-toro-d2b5.vercel.app`（正式別名 `petcare-ai-gold.vercel.app` 未更動）。
+- 測試紀錄：T-022（135/135 自動＋Playwright 回歸）、T-023（預覽＋真資料 AI 備援）、T-024（Lighthouse）。
+- 上架前待辦：解決 Supabase 免費 2 專案上限（I-009）並寫入 Vercel 環境變數；部署 `privacy.html` 至 GitHub Pages；更新兩家商店隱私欄位（加填電子郵件地址與診斷）；補填 Apple 年齡分級兩新題（分享位置＝否、交友與感情＝無，期限 2027-01-15）；依 PUBLISH-FLOW 推送與送審。

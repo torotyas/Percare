@@ -1,6 +1,7 @@
 {
   "functions": {
-    "api/analyze.js": { "maxDuration": 30, "memory": 1024 }
+    "api/analyze.js": { "maxDuration": 30, "memory": 1024 },
+    "api/diagnostics.js": { "maxDuration": 10, "memory": 256 }
   },
   "headers": [
     {

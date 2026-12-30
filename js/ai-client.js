@@ -243,6 +243,9 @@ async function analyze(module, payload, image, petId, opts){
     if(ctrl) inflightCtrls.delete(ctrl);
   }
   if(gen!==inflightGen) return {ok:false, error:'aborted', fallback:true, aborted:true};
+  if(out && out.ok===false && !out.aborted && root.PC && root.PC.Diag && typeof root.PC.Diag.recordAiError==='function'){
+    try{ root.PC.Diag.recordAiError(out.error||'upstream'); }catch(e){}
+  }
   return out;
 }
 

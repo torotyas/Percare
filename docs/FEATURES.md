@@ -1,8 +1,8 @@
 # 寵物健康護照 — 現有功能清單
 
-最後更新：2026-12-01（台北時間 Asia/Taipei）。提新點子或寫規格前，先對過本清單與 `RULES.md`。
+最後更新：2026-12-30（台北時間 Asia/Taipei）。提新點子或寫規格前，先對過本清單與 `RULES.md`。
 
-目前上線版：1.0.1（網頁、Android、iOS）。原始碼：`/workspace/petcare-app`（Capacitor 包一層，網頁 repo `torotyas/Percare`；原生 repo `torotyas/petcare-native`）。
+目前上線版：見 `RELEASES.md` 開頭（2026-12-30 更新）；下文各段落的上線狀態是當時紀錄。原始碼：`/workspace/petcare-app`（Capacitor 包一層，網頁 repo `torotyas/Percare`；原生 repo `torotyas/petcare-native`）。
 
 這份文件只寫「現在做得到什麼」。規劃中的項目列在「尚未做進 App」。2026-11-24 已對原始碼與 GitHub 盤點：備份匯出／匯入與原生本地推播已在 1.0.1，體重與趨勢圖也已在「紀錄」分頁。1.0.2 只提案實際還沒做完的項目（Google Play R8／全螢幕），與 1.1.0 分開，仍待 Kai 核准。
 
@@ -280,3 +280,37 @@ Kai 核准將質感版放上預覽站前，先修三處（t312u）：
 
 - AI 使用前說明：第一次使用 AI 前顯示，可選「同意並繼續」或「不使用 AI」，設定可重新選擇（D-03）。
 - 原生 App（Android／iOS）打包 1.1.0 網頁，AI 改呼叫 Vercel Proxy。
+
+## 下一版草稿（2026-12-30）
+
+流程見 `ROADMAP.md`「下一版」。以下尚未實作。
+
+### 17. App 內回饋表單與錯誤回報（設計稿待 Kai 核准）
+
+- 狀態：**已於 2026-12-30 13:07 經 Kai 核准並實作（1.2.0 預覽分支，未推送／未送審）**。依據：D-13、D-15；2026-12-30 12:12 Kai 同意進行（D-19）。
+- 做什麼：使用者可在 App 內用簡單表單寫下回饋並送出；同時加入錯誤回報，兩者一起開發。範圍、欄位與儲存方式依共用 `/workspace/app-dev-playbook/ERROR-REPORTING.md`。
+- 隱私：只收必要資料，送出前過濾個人資料，不送寵物健康紀錄或照片；紀錄只有開發者可讀；測試與正式資料分開。
+- 上線前待辦：檢查並依共用指南更新隱私權政策與兩家商店隱私欄位。
+- 不做：不導入 Formbricks、Chatwoot；不因此加入使用量分析或追蹤（D-14）。
+- 規則草稿：`RULES.md` NV-02（入口沿用設定頁「意見回饋」；接收位置提案為既有 Vercel 專案新增 `/api/diagnostics` 並存入 Supabase `app_diagnostics`，尚未建立，待 Kai 同意）。
+- 設計稿：`/workspace/petcare-next-design/03-settings-390.png`、`04-feedback-empty-390.png`、`05-feedback-sent-390.png`、`06-feedback-failed-390.png`。
+
+### 18. OpenRouter 新增 AI 備援模型（1.2.0 已實作，預覽驗收中）
+
+- 狀態：**已於 2026-12-30 13:07 經 Kai 核准並實作（1.2.0 預覽分支，未推送／未送審）**。依據：D-16；2026-12-30 12:12 Kai 同意進行（D-19）。
+- 做什麼：沿用 D-16 的主力鏈與新增備援模型；文字請求與影像請求各自使用對應模型，影像請求不送給只處理文字的模型。
+- 在既有 OpenRouter 模型中的嘗試順序，待 RULES 與設計稿決定；全部雲端模型失敗時仍走既有後續備援。
+- 沿用 `RULES.md` 的同意流程、資料最小化、第 33 條與第 35 條；上線前更新隱私權政策（D-16）。
+- 金鑰：`KEYS.md` 既有 OpenRouter API 一列。額度：L-07。
+- 不做：不換掉 Gemini 主力，不使用付費模型，不新增金鑰。
+- 規則草稿：`RULES.md` NV-01（文字請求先試 `z-ai/glm-5.3:free`，影像請求先試 `google/gemma-4-31b-it:free`，影像請求不送給只處理文字的模型）。額度已查證，見 L-07。隱私權政策草稿：`PRIVACY-DRAFT-next.md`。
+
+### 19. 「找附近」Google 地圖按鈕（1.2.0 已實作，預覽驗收中）
+
+- 狀態：**已於 2026-12-30 13:07 經 Kai 核准並實作（1.2.0 預覽分支，未推送／未送審）**。依據：D-19（2026-12-30 12:12 Kai 同意三項都做）。
+- 做什麼：在首頁與緊急就醫頁各放「附近動物醫院」「寵物友善地點」兩顆按鈕，點了開啟 Google 地圖搜尋。
+- 不做：不用 Google Maps API 金鑰、不要求定位權限、不收集或保存位置；不改既有「找附近 24 小時動物醫院」按鈕；不新增分頁、不改鎖定版面。
+- 規則草稿：`RULES.md` NV-03。
+- 設計稿：`/workspace/petcare-next-design/01-home-390.png`、`02-sos-390.png`。
+
+- 實作檔案：`lib/providers.js`、`js/diagnostics.js`、`lib/diagnostics-scrub.js`、`api/diagnostics.js`、`supabase/app_diagnostics.sql`、`js/ui-chrome.js`、`js/home.js`、`js/sos.js`、`privacy.html`。

@@ -12,6 +12,7 @@ function render(){
   v.innerHTML=hdr('','緊急就醫','先打電話給醫院，告知正在前往')+`<div class="pad">
    <div id="sosCardMount"></div>
    <a class="big-btn red" href="${maps('24小時動物醫院')}" target="_blank" rel="noopener">${(PC.UI&&PC.UI.ico)?PC.UI.ico('hospital',20):''} <span>找附近 24 小時動物醫院<small>開啟 Google 地圖，依你目前位置搜尋</small></span></a>
+   ${(PC.UI&&PC.UI.nearbyHtml)?PC.UI.nearbyHtml('sos'):''}
    ${sid&&EXOTIC_Q[sid]?`<a class="big-btn orange" href="${maps(EXOTIC_Q[sid])}" target="_blank" rel="noopener">${(PC.UI&&PC.UI.ico)?PC.UI.ico('stethoscope',20):''} <span>找可看${esc(sp(p).n)}的醫院<small>特殊寵物請先打電話確認能否看診</small></span></a>`:''}
    ${tel(st.vetPhone,(st.vetName||'常去的動物醫院'),'teal')}${tel(st.erPhone,(st.erName||'急診醫院'),'teal')}
    <div class="card"><div class="sec-h"><h3>我的醫院電話</h3><button class="btn sm ghost" id="editVet">${st.vetPhone||st.erPhone?'編輯':'＋ 設定'}</button></div><div class="meta">先存好常去的醫院和最近的 24 小時急診電話，緊急時一鍵撥打。</div></div>
