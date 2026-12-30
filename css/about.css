@@ -146,3 +146,29 @@ h2::after{content:"";display:block;width:56px;height:3px;margin:12px auto 0;bord
   .sponsor-copy h2{text-align:center}
   .btn-sponsor{width:100%;max-width:280px}
 }
+
+/* 分潤連結區塊（草稿，待 Kai 核准）：介紹頁，位於贊助卡片正上方，獨立虛線框；只在 percare.pages.dev 顯示（data-commercial） */
+.affiliate{padding-top:64px}
+.affiliate-box{max-width:600px;margin:0 auto;padding:20px 22px 14px;border:1.5px dashed #cbb98f;border-radius:18px;background:rgba(255,252,244,.6);text-align:center}
+.affiliate-box h2{margin:0 0 6px;font-size:17px;font-weight:600;color:#5a5142;letter-spacing:.02em}
+.affiliate-box h2::after{display:none}
+.affiliate-note{margin:0 auto 8px;text-wrap:balance;color:var(--muted);font-size:13.5px;line-height:1.6}
+.affiliate-list{list-style:none;margin:0;padding:0}
+.affiliate-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-top:1px solid rgba(201,162,74,.22);text-align:left}
+.affiliate-item{display:flex;flex-direction:column;min-width:0}
+.affiliate-name{color:var(--ink);font-size:15.5px;font-weight:500;line-height:1.45}
+.affiliate-tie{color:var(--muted);font-size:13px;line-height:1.45}
+.affiliate-links{display:inline-flex;gap:8px;flex:none}
+.affiliate-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 16px;border-radius:999px;background:var(--navy);color:var(--gold-l);border:1.5px solid var(--gold);font-size:15px;font-weight:500;text-decoration:none;line-height:1}
+.affiliate-btn:hover{background:var(--navy2)}
+.affiliate-btn:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+.affiliate + .sponsor{padding-top:28px}
+@media (max-width:760px){
+  .affiliate{padding-top:48px}
+  .affiliate + .sponsor{padding-top:22px}
+}
+@media (max-width:380px){
+  .affiliate-box{padding:18px 14px 12px}
+  .affiliate-btn{min-width:58px;padding:0 12px}
+  .affiliate-links{gap:6px}
+}
