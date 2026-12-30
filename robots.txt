@@ -1,4 +1,4 @@
-# 寵物健康護照 https://torotyas.github.io/Percare/
+# 寵物健康護照 https://percare.pages.dev/（主站；https://torotyas.github.io/Percare/ 為備用站）
 # 注意：搜尋引擎只讀取網域根目錄的 https://torotyas.github.io/robots.txt，
 # 放在 /Percare/robots.txt 的這份不會被當成 robots 規則使用。
 # 目前根目錄沒有 robots.txt（404），等同允許全部檢索。
@@ -6,4 +6,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://torotyas.github.io/Percare/sitemap.xml
+Sitemap: https://percare.pages.dev/sitemap.xml
