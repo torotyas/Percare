@@ -16,4 +16,9 @@
     <loc>https://percare.pages.dev/terms</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
+  <url>
+    <loc>https://percare.pages.dev/delete-data</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.4</priority>
+  </url>
 </urlset>
