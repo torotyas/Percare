@@ -1,0 +1,25 @@
+# Vercel hosts backend APIs only (api/analyze, api/diagnostics, api/sw-kill).
+# Public website lives on Cloudflare Pages (https://percare.pages.dev).
+*.html
+css/
+fonts/
+icons/
+img/
+vendor/
+docs/
+tests/
+screenshots/
+scripts/
+db/
+.github/
+sw.js
+manifest.webmanifest
+robots.txt
+sitemap.xml
+version.json
+README.md
+LICENSE
+.nojekyll
+# Exclude all frontend JS except js/ai-safety.js (required by lib/guard.js)
+js/*
+!js/ai-safety.js

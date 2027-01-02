@@ -1,13 +1,53 @@
 {
   "functions": {
-    "api/analyze.js": { "maxDuration": 30, "memory": 1024 },
-    "api/diagnostics.js": { "maxDuration": 10, "memory": 256 }
+    "api/analyze.js": {
+      "maxDuration": 30,
+      "memory": 1024
+    },
+    "api/diagnostics.js": {
+      "maxDuration": 10,
+      "memory": 256
+    },
+    "api/sw-kill.js": {
+      "maxDuration": 5,
+      "memory": 128
+    }
   },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://percare.pages.dev/",
+      "statusCode": 301
+    },
+    {
+      "source": "/((?!api/|sw\\.js$).*)",
+      "destination": "https://percare.pages.dev/$1",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sw.js",
+      "destination": "/api/sw-kill"
+    }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate"
+        }
       ]
     }
   ]
