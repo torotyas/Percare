@@ -113,7 +113,7 @@ function settingsSheet(){
    <a class="big-btn orange" id="fb" href="#">${ic('msg')} <span>意見回饋<small>在 App 內寫下想法或問題</small></span></a>
    ${storeDownloadHtml()}
    <div class="srcs" style="text-align:center">寵物健康護照 v${APP_VERSION}・本 app 不提供醫療建議，有疑慮請聯絡獸醫。</div>
-   <div class="srcs" style="text-align:center"><a id="legalPrivacy" href="https://torotyas.github.io/Percare/privacy.html" target="_blank" rel="noopener">隱私權政策</a><a id="legalTerms" href="https://torotyas.github.io/Percare/terms.html" target="_blank" rel="noopener">使用條款</a></div>
+   <div class="srcs" style="text-align:center"><a id="legalPrivacy" href="https://percare.pages.dev/privacy" target="_blank" rel="noopener">隱私權政策</a><a id="legalTerms" href="https://percare.pages.dev/terms" target="_blank" rel="noopener">使用條款</a></div>
    <div class="srcs" style="text-align:center">© 2026 凱波工作室 Kaibo Studio</div>`, box=>{
     $('bkExp').onclick=async()=>{ const d=PC.Demo&&PC.Demo.exportBackup?await PC.Demo.exportBackup():await DB.exportAll(); window.Platform.Share.download(new Blob([JSON.stringify(d)],{type:'application/json'}),`寵物健康護照備份-${PC.today()}.json`); };
     $('bkImp').onchange=async e=>{ const file=e.target.files[0]; if(!file) return; try{ const n=await DB.importAll(JSON.parse(await file.text())); await PC.load(); closeSheet(); (PC.rerender||render)(); toast(`已還原 ${n} 筆資料`); }catch(err){ alert('還原失敗：'+err.message); } };

@@ -275,7 +275,7 @@ function openFeedbackSheet(){
       '<div class="fb-diag"><b>送出時會一起附上：</b>App 版本、平台（網頁／iPhone／Android）、是否連線、最近的錯誤代碼。' +
         '<ul><li><b>不會</b>附上寵物資料、照護紀錄或照片。</li>' +
         '<li>email 只有你填寫時才會送出，只用於回覆你。</li></ul>' +
-        '<a href="https://torotyas.github.io/Percare/privacy.html" target="_blank" rel="noopener">查看隱私權政策</a></div>' +
+        '<a href="https://percare.pages.dev/privacy" target="_blank" rel="noopener">查看隱私權政策</a></div>' +
       '<div class="info" id="fbErr" hidden></div>' +
       '<div class="fb-actions">' +
         '<button class="btn full" type="submit" id="fbSubmit">送出回饋</button>' +

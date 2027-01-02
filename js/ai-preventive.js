@@ -55,7 +55,7 @@ function openConsent(onOk, onDecline){
     <div class="ai-consent-actions">
       <button class="btn full" id="aiAgree">同意並繼續</button>
       <button class="btn ghost full" id="aiDecline">不使用 AI</button>
-      <a class="ai-consent-link" href="https://torotyas.github.io/Percare/privacy.html" target="_blank" rel="noopener">查看隱私權政策</a>
+      <a class="ai-consent-link" href="https://percare.pages.dev/privacy" target="_blank" rel="noopener">查看隱私權政策</a>
     </div>`, box=>{
     box.querySelector('#aiAgree').onclick=async()=>{ await Safety().setConsent(); closeSheet(); if(onOk) onOk(); };
     box.querySelector('#aiDecline').onclick=async()=>{ await Safety().setDeclined(); closeSheet(); if(onDecline) onDecline(); else if(onOk) onOk(); };

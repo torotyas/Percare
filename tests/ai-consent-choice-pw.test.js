@@ -59,7 +59,7 @@ for (const [w,h] of [[390,844],[360,780]]) {
       for (const s of ['第三方 AI 服務','Google Gemini','OpenRouter','Groq','照片','不會保存','只留在這支手機',DISC]) assert.ok(txt.replace(/\s+/g,'').includes(s.replace(/\s+/g,'')), '說明缺少：'+s);
       assert.match(txt, /同意並繼續/); assert.match(txt, /不使用 AI/);
       assert.ok(!/診斷、治療、治癒或預防/.test(txt.replace(DISC,'')));
-      assert.equal(await page.locator('#sheetbox a[href="https://torotyas.github.io/Percare/privacy.html"]').count(), 1);
+      assert.equal(await page.locator('#sheetbox a[href="https://percare.pages.dev/privacy"]').count(), 1);
       // 按鈕完整可見、沒有被切掉
       for (const id of ['#aiAgree','#aiDecline']) {
         const b=await page.locator(id).boundingBox();
