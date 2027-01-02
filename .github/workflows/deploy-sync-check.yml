@@ -1,0 +1,83 @@
+# © 2027 凱波工作室 Kaibo Studio
+# After a push to main, waits for both percare.pages.dev and torotyas.github.io/Percare
+# to serve the new /version.json and verifies they match.
+# On mismatch or timeout: opens a GitHub Issue assigned to torotyas (email alert) and
+# reverts HEAD on main so both sites automatically redeploy the previous good commit.
+# Runs on main push only (never on feature/release branches).
+name: Deploy Sync Check (pages.dev vs github.io)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: deploy-sync-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-rollback:
+    runs-on: ubuntu-latest
+    # Prevent infinite rollback loop if this workflow just pushed a revert commit
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Revert ')
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Wait and compare /version.json on both domains
+        id: verify
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          OUT=$(node scripts/verify-deploy-sync.mjs --timeout-sec 360 --interval-sec 20 2>&1) || STATUS=$?
+          echo "result=$OUT" >> "$GITHUB_OUTPUT"
+          echo "$OUT"
+          exit ${STATUS:-0}
+
+      - name: Rollback main on mismatch or timeout
+        id: rollback
+        if: steps.verify.outcome == 'failure' && github.event_name == 'push'
+        run: |
+          git config user.name "Kaibo Studio Deploy Bot"
+          git config user.email "torotyas@gmail.com"
+          git revert --no-edit HEAD
+          REVERT_SHA=$(git rev-parse --short HEAD)
+          git push origin main
+          echo "revert_sha=$REVERT_SHA" >> "$GITHUB_OUTPUT"
+          echo "Rolled back main with revert commit $REVERT_SHA"
+
+      - name: Alert torotyas via GitHub Issue
+        if: steps.verify.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESULT_JSON: ${{ steps.verify.outputs.result }}
+          REVERT_SHA: ${{ steps.rollback.outputs.revert_sha }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          BODY="### 部署同步檢查失敗（percare.pages.dev vs torotyas.github.io/Percare）
+
+- **Commit:** `$SHORT_SHA`
+- **Workflow Run:** ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+- **比對結果：**
+```json
+${RESULT_JSON}
+```
+- **自動回滾狀態：** ${REVERT_SHA:+已自動 revert 並推回 main（commit `$REVERT_SHA`），Cloudflare Pages 與 GitHub Pages 將重新部署上一版。}${REVERT_SHA:-（手動觸發模式，未自動回滾）}"
+
+          gh issue create \
+            --title "[Deploy Sync Alert] version.json mismatch on $SHORT_SHA" \
+            --assignee "torotyas" \
+            --body "$BODY"
+          exit 1
