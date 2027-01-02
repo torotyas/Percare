@@ -168,7 +168,7 @@ test('NV-02 用戶端：去重、每分鐘 6 筆上限、忽略無害訊息、ma
   assert.equal(clientDiag.canSendError('fp7', t0 + 1000), false); // max 6 per minute
 
   const mailto = clientDiag.buildMailto('測試意見回饋');
-  assert.ok(mailto.startsWith('mailto:kai.pobi666@gmail.com?'));
+  assert.ok(mailto.startsWith('mailto:torotyas@gmail.com?'));
   assert.ok(mailto.includes(encodeURIComponent('測試意見回饋')));
 });
 

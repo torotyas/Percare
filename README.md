@@ -6,4 +6,4 @@
 
 ## 授權
 
-版權所有 © 2026 凱波工作室 Kaibo Studio。All rights reserved。未經書面同意，禁止使用、複製、修改、散布。詳見 [LICENSE](LICENSE)。聯絡：kai.pobi666@gmail.com
+版權所有 © 2026 凱波工作室 Kaibo Studio。All rights reserved。未經書面同意，禁止使用、複製、修改、散布。詳見 [LICENSE](LICENSE)。聯絡：torotyas@gmail.com

@@ -118,7 +118,7 @@ function settingsSheet(){
    <div class="srcs" style="text-align:center">© 2026 凱波工作室 Kaibo Studio</div>`, box=>{
     $('bkExp').onclick=async()=>{ const d=PC.Demo&&PC.Demo.exportBackup?await PC.Demo.exportBackup():await DB.exportAll(); window.Platform.Share.download(new Blob([JSON.stringify(d)],{type:'application/json'}),`寵物健康護照備份-${PC.today()}.json`); };
     $('bkImp').onchange=async e=>{ const file=e.target.files[0]; if(!file) return; try{ const n=await DB.importAll(JSON.parse(await file.text())); await PC.load(); closeSheet(); (PC.rerender||render)(); toast(`已還原 ${n} 筆資料`); }catch(err){ alert('還原失敗：'+err.message); } };
-    $('fb').onclick=e=>{ e.preventDefault(); if(PC.Diag&&PC.Diag.openFeedbackSheet){ PC.Diag.openFeedbackSheet(); } else { window.location.href='mailto:kai.pobi666@gmail.com?subject='+encodeURIComponent('寵物健康護照 意見回饋'); } };
+    $('fb').onclick=e=>{ e.preventDefault(); if(PC.Diag&&PC.Diag.openFeedbackSheet){ PC.Diag.openFeedbackSheet(); } else { window.location.href='mailto:torotyas@gmail.com?subject='+encodeURIComponent('寵物健康護照 意見回饋'); } };
     if(PC.AIPrev) PC.AIPrev.bindSettings(box);
     const ir=box.querySelector('#introReplay'); if(ir) ir.onclick=()=>{ closeSheet(); if(PC.Intro) PC.Intro.open(true); }; }); }
 const inApp=/Line\/|FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);

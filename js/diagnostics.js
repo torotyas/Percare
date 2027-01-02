@@ -5,7 +5,7 @@
 'use strict';
 
 const NATIVE_DIAG_ORIGIN = 'https://petcare-ai-gold.vercel.app';
-const MAILTO_ADDR = 'kai.pobi666@gmail.com';
+const MAILTO_ADDR = 'torotyas@gmail.com';
 const MAX_PER_MIN = 6;
 const MAX_PER_SESSION = 20;
 const DEDUP_MS = 60000;
