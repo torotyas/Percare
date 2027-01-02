@@ -4,7 +4,8 @@
    {petId,itemId,name,at,note}. Undo = soft delete. No medical advice anywhere. */
 (function(){
 const PC=window.PC, {DB,S,$,esc,sp,ava,hdr,empty,openSheet,closeSheet,save,remove,petBar,bindPetBar,fmtDT,dstr,CARE_DEFAULTS}=PC;
-const APP_VERSION='1.2.0';
+let APP_VERSION='2027.1.5';
+if(typeof fetch==='function'&&typeof window!=='undefined'){fetch('./version.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.version){APP_VERSION=String(d.version);if(window.PC)window.PC.APP_VERSION=APP_VERSION;document.querySelectorAll('[data-app-version]').forEach(el=>el.textContent=APP_VERSION);}}).catch(()=>{});}
 const DAILY=/刷牙|散步|餵食|噴水/;
 const D=864e5;
 const bare=s=>String(s||'').replace(/^[^\p{L}\p{N}]+/u,'').trim();

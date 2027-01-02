@@ -97,7 +97,7 @@ function diagnosticsUrl(){
 }
 
 function appVersion(){
-  return (root.PC && root.PC.APP_VERSION) || '1.2.0';
+  return (root.PC && root.PC.APP_VERSION) || '2027.1.5';
 }
 
 function currentScreen(){

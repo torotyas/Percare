@@ -171,7 +171,8 @@ test('NV-02 + NV-03 Playwright 回歸（390×844 與 360×780，繁體中文）'
       const sent = diagPayloads[0];
       assert.equal(sent.kind, 'report');
       assert.equal(sent.reply_email, 'kai.test@example.com');
-      assert.equal(sent.app_version, '1.2.0');
+      const expectedVer = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).version;
+    assert.equal(sent.app_version, expectedVer);
       assert.ok(!JSON.stringify(sent).includes('豆豆'), 'must not include pet name/data');
       await page.screenshot({ path: path.join(SHOT_DIR, `05-feedback-sent-${w}.png`) });
 
