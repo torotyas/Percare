@@ -34,7 +34,7 @@ function startServer(){
 
 test('I-004 與 I-005：360 寬飼料產品名稱不截斷，體重圖標註不與折線重疊', async () => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
-  const { chromium } = require(path.join(NODE_PW, 'playwright'));
+  let chromium; try { ({ chromium } = require('playwright')); } catch (_) { ({ chromium } = require(path.join(NODE_PW.split(':')[0], 'playwright'))); }
   const srv = await startServer();
   const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });

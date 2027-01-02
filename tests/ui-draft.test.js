@@ -121,7 +121,7 @@ test('草稿已接入下一件事、每週小結、看診一頁與使用介紹�
     assert.match(sw, new RegExp(f.replace('.','\\.')));
     assert.ok(require('fs').existsSync(require('path').join(root, f)));
   }
-  assert.match(sw, /const VER='petcare-v26-1\.2\.0'/);
+  assert.match(sw, new RegExp("const VER='petcare-v\\d+-" + JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8')).version.replace(/\./g, '\\.') + "'"));
   assert.match(sw, /img\/doudou\.webp/);
 });
 
