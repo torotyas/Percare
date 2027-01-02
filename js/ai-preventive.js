@@ -331,7 +331,7 @@ function openFoodForm(p, data, img, source){
     ${Safety().disclaimerHtml()}
     ${preview}
     <form id="ff">
-      <div class="f"><label>產品名稱</label><input name="title" maxlength="80" value="${esc(name)}" placeholder="包裝上的名稱"></div>
+      <div class="f"><label>產品名稱</label><textarea name="title" class="food-title" rows="2" maxlength="80" placeholder="包裝上的名稱">${esc(name)}</textarea></div>
       <div class="f2"><div class="f"><label>熱量（kcal／100g）</label><input name="kcalPer100g" type="number" inputmode="decimal" step="1" value="${esc(kcal)}"></div>
       <div class="f"><label>DER 係數（可改）</label><input name="factor" type="number" inputmode="decimal" step="0.1" value="${esc(en.factor||'')}"></div></div>
       <div class="f2"><div class="f"><label>RER（kcal／日）</label><input name="rer" type="number" readonly value="${esc(en.rer||'')}"></div>
@@ -349,10 +349,13 @@ function openFoodForm(p, data, img, source){
       ev.gramsPerDay=Local().gramsPerDay(ev.der, parseFloat(f.kcalPer100g.value));
       f.rer.value=ev.rer||''; f.der.value=ev.der||''; f.gramsPerDay.value=ev.gramsPerDay||'';
     };
+    const titleEl=f.querySelector('[name="title"]');
+    const fitTitle=()=>{ if(!titleEl) return; titleEl.style.height='auto'; titleEl.style.height=Math.max(48, titleEl.scrollHeight)+'px'; };
+    if(titleEl){ fitTitle(); titleEl.addEventListener('input', fitTitle); }
     f.kcalPer100g.addEventListener('input', recalc);
     f.factor.addEventListener('input', recalc);
     f.onsubmit=async ev=>{ ev.preventDefault(); const fd=Object.fromEntries(new FormData(f));
-      await save('records',{kind:'diet',petId:p.id,title:(fd.title||'').trim()||'飼料',date:PC.today(),kcalPer100g:fd.kcalPer100g,gramsPerDay:fd.gramsPerDay,der:fd.der,factor:fd.factor,rer:fd.rer,notes:(fd.notes||'').trim(),source:'ai_vision',kcalSource:data.kcalSource||''});
+      await save('records',{kind:'diet',petId:p.id,title:(fd.title||'').replace(/\s+/g,' ').trim()||'飼料',date:PC.today(),kcalPer100g:fd.kcalPer100g,gramsPerDay:fd.gramsPerDay,der:fd.der,factor:fd.factor,rer:fd.rer,notes:(fd.notes||'').trim(),source:'ai_vision',kcalSource:data.kcalSource||''});
       closeSheet(); PC.rerender(); toast('已存到「飲食／飼料」'); };
   });
 }
@@ -455,5 +458,5 @@ async function bindSettings(box){
 function emptyDemoBtn(){ return `<br><button class="btn ghost" id="demoEmpty">先看範例</button>`; }
 async function bindEmptyDemo(btn){ if(!btn) return; btn.onclick=async()=>{ await PC.Demo.loadDemo(); PC.rerender(); toast('已載入範例，可隨時在設定清除'); }; }
 
-PC.AIPrev={openCheckup,openVision,mountTrendCard,mountPlanCard,mountBrief,fillTrend,fillPlan,fillBrief,renderTrendResult,renderPlanResult,renderBriefResult,briefForExport,settingsButtonsHtml,bindSettings,emptyDemoBtn,bindEmptyDemo,withConsent,consentState,openConsent,runModule,consentFieldsHtml,shouldUseCache,isCloudSource,sourceLabel,isLocalFallback};
+PC.AIPrev={openCheckup,openFoodForm,openVision,mountTrendCard,mountPlanCard,mountBrief,fillTrend,fillPlan,fillBrief,renderTrendResult,renderPlanResult,renderBriefResult,briefForExport,settingsButtonsHtml,bindSettings,emptyDemoBtn,bindEmptyDemo,withConsent,consentState,openConsent,runModule,consentFieldsHtml,shouldUseCache,isCloudSource,sourceLabel,isLocalFallback};
 })();

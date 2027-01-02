@@ -333,14 +333,14 @@ function annotateWeightChart(root, p){
   const wrap=document.createElement('div');
   wrap.className='chart-wrap';
   svg.parentNode.insertBefore(wrap, svg);
-  wrap.appendChild(svg);
   const ann=document.createElement('div');
   ann.className='chart-ann';
-  ann.innerHTML='<svg class="arr" width="46" height="28" viewBox="0 0 46 28" fill="none" aria-hidden="true">'
-    +'<path d="M4 22 C 18 22, 26 8, 40 8" stroke="#7a1f2b" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
-    +'<path d="M34 4 L42 8 L34 13" stroke="#7a1f2b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    +'</svg>'+label.replace(/\n/g,'<br>');
+  ann.innerHTML='<svg class="arr" width="24" height="16" viewBox="0 0 24 16" fill="none" aria-hidden="true">'
+    +'<path d="M2 12 C 9 12, 13 4, 21 4" stroke="#7a1f2b" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    +'<path d="M17 1.5 L22 4 L17.5 7.5" stroke="#7a1f2b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'</svg><span>'+label.replace(/\n/g,'・')+'</span>';
   wrap.appendChild(ann);
+  wrap.appendChild(svg);
 }
 function decorateTrack(root,p){
   if(!root) return;
