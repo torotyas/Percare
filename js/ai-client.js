@@ -35,10 +35,16 @@ function isNativeShell(win){
   }catch(e){}
   return false;
 }
+function isStaticWebHost(win){
+  try{
+    const h=win&&win.location&&win.location.hostname;
+    return h==='percare.pages.dev'||h==='torotyas.github.io'||(typeof h==='string'&&h.endsWith('.percare.pages.dev'));
+  }catch(e){ return false; }
+}
 function proxyUrl(){
   if(typeof window==='undefined') return '/api/analyze';
   if(window.PC&&window.PC.AI_PROXY_URL) return String(window.PC.AI_PROXY_URL).replace(/\/$/,'')+'/api/analyze';
-  if(isNativeShell(window)) return NATIVE_PROXY_ORIGIN+'/api/analyze';
+  if(isNativeShell(window)||isStaticWebHost(window)) return NATIVE_PROXY_ORIGIN+'/api/analyze';
   return '/api/analyze';
 }
 

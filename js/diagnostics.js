@@ -77,6 +77,13 @@ function detectPlatform(w){
   return 'web';
 }
 
+function isStaticWebHost(w){
+  try{
+    const h = w && w.location && w.location.hostname;
+    return h === 'percare.pages.dev' || h === 'torotyas.github.io' || (typeof h === 'string' && h.endsWith('.percare.pages.dev'));
+  }catch(e){ return false; }
+}
+
 function diagnosticsUrl(){
   if(typeof window === 'undefined') return '/api/diagnostics';
   if(window.PC && window.PC.DIAG_PROXY_URL){
@@ -85,7 +92,7 @@ function diagnosticsUrl(){
   if(window.PC && window.PC.AI_PROXY_URL){
     return String(window.PC.AI_PROXY_URL).replace(/\/$/, '') + '/api/diagnostics';
   }
-  if(isNativeShell(window)) return NATIVE_DIAG_ORIGIN + '/api/diagnostics';
+  if(isNativeShell(window) || isStaticWebHost(window)) return NATIVE_DIAG_ORIGIN + '/api/diagnostics';
   return '/api/diagnostics';
 }
 
